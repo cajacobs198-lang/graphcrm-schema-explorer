@@ -1,0 +1,383 @@
+{
+  "Accounts & people": {
+    "Account": {
+      "@id": "rec:identifier",
+      "@type": "Organization",
+      "name": "text",
+      "url?": "url",
+      "parentOrganization?": "→ Account",
+      "crm:accountType": "Customer | Prospect | Partner | Vendor",
+      "crm:segment?": "Enterprise | Mid-market | Small-business",
+      "crm:industry?": "text",
+      "crm:owner?": "→ Person",
+      "crm:region?": "text"
+    },
+    "Person": {
+      "@id": "rec:identifier",
+      "@type": [
+        "Person",
+        "crm:Contact"
+      ],
+      "name": "text",
+      "worksFor": "→ Account",
+      "jobTitle?": "text",
+      "email?": "email",
+      "knows?": "→ Person[]",
+      "crm:contactType": "Employee | Customer | Partner | Prospect",
+      "crm:connection_degree?": "1st | 2nd | 3rd+"
+    },
+    "BuyingRole": {
+      "@id": "rec:identifier",
+      "@type": [
+        "Role",
+        "crm:BuyingRole"
+      ],
+      "crm:person": "→ Person",
+      "crm:opportunity": "→ Opportunity",
+      "roleName": "Champion | Economic-buyer | Technical-evaluator | Procurement | Legal | Security | User",
+      "crm:position?": "Supportive | Neutral | Opposed | Unknown",
+      "startDate": "date",
+      "endDate?": "date"
+    },
+    "ContactPolicy": {
+      "@id": "rec:identifier",
+      "@type": "crm:ContactPolicy",
+      "crm:contact": "→ Person",
+      "crm:channel": "Email | Phone | LinkedIn | SMS",
+      "crm:purpose": "Sales | Marketing | Service",
+      "crm:status": "Allowed | Blocked | Unknown",
+      "crm:source": "text",
+      "crm:observedAt": "timestamp",
+      "crm:expiresAt?": "timestamp"
+    },
+    "SourceRecord": {
+      "@id": "rec:identifier",
+      "@type": "crm:SourceRecord",
+      "about": "→ Account or Person",
+      "crm:sourceSystem": "text",
+      "crm:externalId": "text",
+      "crm:observedAt": "timestamp",
+      "crm:fields": "text[]"
+    }
+  },
+  "Marketing & partners": {
+    "Campaign": {
+      "@id": "rec:identifier",
+      "@type": "crm:Campaign",
+      "name": "text",
+      "crm:owner": "→ Person",
+      "crm:channel": "Webinar | Partner | Email | Event | LinkedIn",
+      "startDate": "date",
+      "endDate?": "date"
+    },
+    "CampaignMember": {
+      "@id": "rec:identifier",
+      "@type": "crm:CampaignMember",
+      "crm:campaign": "→ Campaign",
+      "crm:contact": "→ Person",
+      "crm:status": "Targeted | Registered | Attended | Responded",
+      "crm:observedAt": "timestamp"
+    },
+    "IntentSignal": {
+      "@id": "rec:identifier",
+      "@type": "crm:IntentSignal",
+      "crm:account": "→ Account",
+      "crm:person?": "→ Person",
+      "crm:campaign?": "→ Campaign",
+      "crm:signalType": "Pricing-visit | Demo-request | Product-trial | Webinar",
+      "crm:source": "text",
+      "crm:observedAt": "timestamp"
+    },
+    "Outreach": {
+      "@id": "rec:identifier",
+      "@type": "crm:Outreach",
+      "crm:contact": "→ Person",
+      "crm:service": "→ Product",
+      "crm:owner": "→ Person",
+      "crm:stage": "New | Contacted | Replied | Discovery | Proposal | Won | Lost | Nurture | DoNotContact",
+      "crm:next?": "text",
+      "crm:due?": "date"
+    },
+    "ReferralPartner": {
+      "@id": "rec:identifier",
+      "@type": "crm:ReferralPartner",
+      "crm:contact": "→ Person",
+      "crm:service": "→ Product",
+      "crm:owner": "→ Person",
+      "crm:partnerType": "Reseller | Consultancy | Integrator | Advisor",
+      "crm:stage": "Identified | Connected | Active | Paused | Closed | DoNotContact",
+      "crm:next?": "text",
+      "crm:due?": "date"
+    },
+    "Referral": {
+      "@id": "rec:identifier",
+      "@type": "crm:Referral",
+      "crm:partner": "→ ReferralPartner",
+      "crm:account": "→ Account",
+      "crm:opportunity?": "→ Opportunity",
+      "crm:introducedOn": "date",
+      "crm:status": "Offered | Accepted | Declined"
+    }
+  },
+  "Pipeline & activity": {
+    "Opportunity": {
+      "@id": "rec:identifier",
+      "@type": "crm:Opportunity",
+      "name": "text",
+      "crm:account": "→ Account",
+      "crm:owner": "→ Person",
+      "crm:kind": "New | Expansion | Renewal",
+      "crm:stage": "Discovery | Evaluation | Security | Proposal | Contracting | Won | Lost",
+      "crm:forecast": "Pipeline | Best-case | Commit | Closed | Omitted",
+      "crm:targetClose": "date",
+      "crm:closedOn?": "date",
+      "crm:arrUSD": "money",
+      "crm:subscription?": "→ Subscription",
+      "crm:outreach?": "→ Outreach",
+      "crm:campaign?": "→ Campaign"
+    },
+    "StageUpdate": {
+      "@id": "rec:identifier",
+      "@type": [
+        "Action",
+        "crm:StageUpdate"
+      ],
+      "object": "→ Opportunity or Outreach",
+      "agent": "→ Person",
+      "crm:stage": "text",
+      "endTime": "timestamp",
+      "description?": "text"
+    },
+    "ReferralUpdate": {
+      "@id": "rec:identifier",
+      "@type": [
+        "Action",
+        "crm:ReferralUpdate"
+      ],
+      "object": "→ ReferralPartner",
+      "agent": "→ Person",
+      "crm:stage": "text",
+      "endTime": "timestamp"
+    },
+    "Activity": {
+      "@id": "rec:identifier",
+      "@type": "crm:Activity",
+      "crm:account": "→ Account",
+      "crm:owner": "→ Person",
+      "crm:participants": "→ Person[]",
+      "crm:opportunity?": "→ Opportunity",
+      "crm:channel": "Meeting | Call | Email | LinkedIn",
+      "crm:status": "Planned | Completed | Canceled",
+      "crm:occurredAt?": "timestamp",
+      "description": "text"
+    },
+    "Task": {
+      "@id": "rec:identifier",
+      "@type": [
+        "Action",
+        "crm:Task"
+      ],
+      "name": "text",
+      "agent": "→ Person",
+      "object": "→ Account or Opportunity or Ticket or Subscription",
+      "crm:due": "date",
+      "crm:status": "Open | Done | Canceled"
+    },
+    "Approval": {
+      "@id": "rec:identifier",
+      "@type": "crm:Approval",
+      "crm:opportunity": "→ Opportunity",
+      "crm:approver": "→ Person",
+      "crm:review": "Security | Legal | Procurement | Discount",
+      "crm:status": "Pending | Approved | Declined",
+      "crm:decidedAt?": "timestamp"
+    }
+  },
+  "Pricing & contracts": {
+    "Product": {
+      "@id": "rec:identifier",
+      "@type": [
+        "Service",
+        "crm:Product"
+      ],
+      "name": "text",
+      "provider": "→ Account",
+      "crm:sku": "text"
+    },
+    "PricePlan": {
+      "@id": "rec:identifier",
+      "@type": [
+        "Offer",
+        "crm:PricePlan"
+      ],
+      "itemOffered": "→ Product",
+      "crm:unit": "Seat | Workspace | Usage-unit",
+      "crm:period": "Month | Year",
+      "price": "money",
+      "priceCurrency": "USD"
+    },
+    "Quote": {
+      "@id": "rec:identifier",
+      "@type": "crm:Quote",
+      "crm:opportunity": "→ Opportunity",
+      "crm:revision": "positive",
+      "crm:status": "Draft | Sent | Accepted | Superseded | Expired",
+      "crm:validUntil": "date",
+      "crm:arrUSD": "money"
+    },
+    "QuoteLine": {
+      "@id": "rec:identifier",
+      "@type": "crm:QuoteLine",
+      "crm:quote": "→ Quote",
+      "crm:plan": "→ PricePlan",
+      "crm:quantity": "positive",
+      "crm:unitPriceUSD": "money",
+      "crm:discountPct": "percent"
+    },
+    "Contract": {
+      "@id": "rec:identifier",
+      "@type": [
+        "DigitalDocument",
+        "crm:Contract"
+      ],
+      "name": "text",
+      "crm:customer": "→ Account",
+      "crm:supplier": "→ Account",
+      "crm:quote": "→ Quote",
+      "crm:status": "Draft | Signed | Terminated | Expired",
+      "crm:signedOn?": "date",
+      "crm:start": "date",
+      "crm:end": "date",
+      "crm:noticeDays": "integer",
+      "crm:autoRenew": "boolean"
+    }
+  },
+  "Subscriptions & billing": {
+    "Subscription": {
+      "@id": "rec:identifier",
+      "@type": "crm:Subscription",
+      "crm:account": "→ Account",
+      "crm:contract": "→ Contract",
+      "crm:status": "Trial | Active | Suspended | Canceled | Expired",
+      "crm:start": "date",
+      "crm:end": "date",
+      "crm:billingCadence": "Monthly | Quarterly | Annual",
+      "crm:arrUSD": "money"
+    },
+    "SubscriptionItem": {
+      "@id": "rec:identifier",
+      "@type": "crm:SubscriptionItem",
+      "crm:subscription": "→ Subscription",
+      "crm:quoteLine": "→ QuoteLine",
+      "crm:plan": "→ PricePlan",
+      "crm:quantity": "positive",
+      "crm:unitPriceUSD": "money"
+    },
+    "Entitlement": {
+      "@id": "rec:identifier",
+      "@type": "crm:Entitlement",
+      "crm:subscriptionItem": "→ SubscriptionItem",
+      "crm:workspace": "→ Workspace",
+      "crm:feature": "text",
+      "crm:limit": "integer"
+    },
+    "Invoice": {
+      "@id": "rec:identifier",
+      "@type": "Invoice",
+      "customer": "→ Account",
+      "provider": "→ Account",
+      "crm:subscription": "→ Subscription",
+      "crm:invoiceNumber": "text",
+      "crm:periodStart": "date",
+      "crm:periodEnd": "date",
+      "crm:issuedOn": "date",
+      "crm:due": "date",
+      "crm:amountUSD": "money",
+      "crm:status": "Open | Paid | Past-due | Void"
+    },
+    "Payment": {
+      "@id": "rec:identifier",
+      "@type": "crm:Payment",
+      "crm:invoice": "→ Invoice",
+      "crm:amountUSD": "money",
+      "crm:status": "Pending | Settled | Failed | Refunded",
+      "crm:paidAt?": "timestamp"
+    }
+  },
+  "Adoption & service": {
+    "Workspace": {
+      "@id": "rec:identifier",
+      "@type": "crm:Workspace",
+      "name": "text",
+      "crm:account": "→ Account",
+      "crm:subscription": "→ Subscription",
+      "crm:region": "text",
+      "crm:goLive?": "date"
+    },
+    "Milestone": {
+      "@id": "rec:identifier",
+      "@type": "crm:Milestone",
+      "name": "text",
+      "crm:workspace": "→ Workspace",
+      "crm:owner": "→ Person",
+      "crm:target": "date",
+      "crm:completedOn?": "date"
+    },
+    "UsageSnapshot": {
+      "@id": "rec:identifier",
+      "@type": "crm:UsageSnapshot",
+      "crm:workspace": "→ Workspace",
+      "crm:windowStart": "date",
+      "crm:windowEnd": "date",
+      "crm:activeUsers": "integer",
+      "crm:assignedSeats": "integer",
+      "crm:events": "integer"
+    },
+    "Ticket": {
+      "@id": "rec:identifier",
+      "@type": "crm:SupportTicket",
+      "name": "text",
+      "crm:workspace": "→ Workspace",
+      "crm:reportedBy": "→ Person",
+      "crm:owner": "→ Person",
+      "crm:severity": "P1 | P2 | P3 | P4",
+      "crm:status": "Open | In-progress | Resolved",
+      "crm:openedAt": "timestamp",
+      "crm:resolvedAt?": "timestamp"
+    }
+  },
+  "Retention & growth": {
+    "HealthSnapshot": {
+      "@id": "rec:identifier",
+      "@type": "crm:HealthSnapshot",
+      "crm:account": "→ Account",
+      "crm:subscription": "→ Subscription",
+      "crm:owner": "→ Person",
+      "crm:asOf": "date",
+      "crm:health": "Green | Amber | Red | Unknown",
+      "crm:usage": "→ UsageSnapshot",
+      "crm:tickets?": "→ Ticket[]",
+      "crm:reason": "text"
+    },
+    "Renewal": {
+      "@id": "rec:identifier",
+      "@type": "crm:Renewal",
+      "crm:subscription": "→ Subscription",
+      "crm:opportunity": "→ Opportunity",
+      "crm:baselineArrUSD": "money",
+      "crm:noticeDeadline": "date",
+      "crm:health": "→ HealthSnapshot",
+      "crm:status": "Upcoming | Negotiating | Renewed | Churned"
+    },
+    "RevenueChange": {
+      "@id": "rec:identifier",
+      "@type": "crm:RevenueChange",
+      "crm:subscription": "→ Subscription",
+      "crm:opportunity?": "→ Opportunity",
+      "crm:kind": "New | Expansion | Contraction | Churn | Reactivation",
+      "crm:effectiveOn": "date",
+      "crm:beforeArrUSD": "money",
+      "crm:afterArrUSD": "money"
+    }
+  }
+}

@@ -1,0 +1,1433 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GraphCRM · Enterprise SaaS schema explorer</title>
+<meta name="description" content="Explore 34 connected CRM record types. Trace a SaaS renewal from subscription to usage, support and buyer, with fictional JSON-LD data.">
+<meta name="theme-color" content="#0d2633">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GraphCRM Schema Explorer">
+<meta property="og:description" content="Explore 34 connected CRM record types and 82 relationships in JSON-LD. Trace a SaaS renewal from subscription to usage, support and buyer.">
+<meta property="og:url" content="https://cajacobs198-lang.github.io/graphcrm-schema-explorer/">
+<meta property="og:image" content="https://cajacobs198-lang.github.io/graphcrm-schema-explorer/assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="GraphCRM Schema Explorer: a glowing network of CRM record types centered on Renewal, next to a JSON-LD snippet.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, nofollow">
+<!--ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<style>
+*{box-sizing:border-box}body{--ink:#112b3a;--muted:#5a6b7b;--line:#dce4e9;--teal:#007661;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;margin:0;background:#fff;color:var(--ink);font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,select,input,a{font:inherit;color:inherit}button,a,summary,select{cursor:pointer}button,a{border:0;background:none;text-decoration:none;padding:0;display:inline-flex;align-items:center;gap:8px;justify-content:center}button{font-weight:550}button:disabled{opacity:.42;cursor:default}button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #00ad9b;outline-offset:2px}svg{flex:none;vertical-align:middle}h1,h2,h3,p{margin:0}h1{font-size:21px;letter-spacing:-.8px}h2{font-size:24px;letter-spacing:-.8px}h3{font-size:15px}small,.sm{font-size:13px}code{font:13px/1.5 var(--mono)}[hidden]{display:none!important}
+header{display:flex;height:70px;background:#0d2633;color:white;align-items:center;gap:16px;padding:0 24px;justify-content:space-between}
+.brand,.flex,.actions,.railhead,.crumbs,.toolbar,.seg,.legend,.tourhead,.tourfoot,.modebar{display:flex;align-items:center}
+.brand{gap:12px}.brand b{font-size:22px;letter-spacing:-.9px}.brand span{color:#c5d6e1;border-left:1px solid #45606c;padding-left:17px;margin-left:6px;font-size:15px}.actions{gap:14px}.actions .sample{font-size:13px;color:#c4dadf;margin-right:6px}.btn{font-size:14px;padding:9px 13px;border-radius:8px;border:1px solid var(--line);background:white;color:var(--ink);min-height:39px}.btn:hover,.icon:hover,.row:hover,.fieldlink:hover,.navbtn:hover{background:#f0f5f6}.actions .btn{background:transparent;border-color:#55707a;color:white}.actions .btn:hover{background:#284553}.btn.prime,.actions .prime{background:#79efc9;color:#082a2d;border-color:#79efc9}.prime:hover,.actions .prime:hover{background:#a9f8dc}
+main{height:calc(100dvh - 70px);display:grid;grid-template-columns:clamp(238px,18vw,286px) minmax(0,1fr) clamp(304px,24vw,395px);overflow:hidden}
+nav,aside{min-width:0;min-height:0;background:white}nav{border-right:1px solid var(--line);display:flex;flex-direction:column}.catalog{overflow-y:auto;flex:1;padding:0 12px 16px}.navtop{padding:22px 18px 14px}.railhead{justify-content:space-between;gap:10px}.total{font-size:13px;color:var(--muted);background:#f1f4f7;padding:2px 8px;border-radius:6px;font-weight:500}.search{margin-top:16px;display:flex;align-items:center;padding:0 10px;gap:8px;height:41px;border:1px solid #d5dee3;border-radius:8px;color:#637684}.search input{font-size:14px;min-width:0;flex:1;outline:none;background:none;border:0;padding:0}.search:focus-within{border-color:var(--teal)}.group{border-bottom:1px solid #edf0f4}.group summary{display:flex;gap:9px;align-items:center;font-size:14px;font-weight:600;padding:14px 5px;list-style:none;letter-spacing:-.25px}.group summary:hover{color:var(--teal)}summary::-webkit-details-marker{display:none}.group summary i{width:9px;height:9px;border-radius:50%;background:var(--tone);flex:none}.group summary svg{color:#617582;margin-left:auto}.group[open] summary svg{transform:rotate(90deg)}.group[open]{padding-bottom:8px}
+.navbtn,.row{justify-content:flex-start;width:100%;font-size:14px;font-weight:450;text-align:left;border-radius:7px;padding:9px 10px}.navbtn{padding-left:21px;gap:11px}.navbtn svg{color:#687985}.navbtn[aria-current=true],.navbtn[aria-current=true] svg{color:#006152;background:#e0f6ef;font-weight:600}.navfoot{padding:16px 20px;border-top:1px solid var(--line);color:var(--muted);display:flex;gap:5px;flex-wrap:wrap;font-size:13px}.navfoot a{font-weight:600;color:var(--teal)}
+section.workspace{min-width:0;min-height:0;position:relative;display:flex;flex-direction:column;background:#f7fafb}.toolbar{padding:14px 18px;background:white;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line)}.crumbs{gap:9px}.crumbs h1{font-size:17px;font-weight:600;letter-spacing:-.45px}.crumbs span{font-size:13px;color:var(--muted)}.icon{border-radius:7px;width:34px;height:34px;flex:none}.seg{background:#eef2f5;border-radius:9px;padding:3px;gap:2px;font-size:14px}.seg button{padding:6px 11px;border-radius:7px;white-space:nowrap;color:#566876;gap:6px}.seg button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #0f2b3921;color:var(--ink)}.graphpane{position:relative;flex:1;min-height:0;background:radial-gradient(#d5dfe6 .85px,transparent 1px) center/18px 18px;overflow:hidden}
+#stage{position:absolute;inset:0 0 56px;overflow:hidden;touch-action:none;cursor:grab}#stage.grab{cursor:grabbing}.world{position:absolute;transform-origin:0 0}.connections{position:absolute;inset:0;pointer-events:none;overflow:visible}.entity{border:1.5px solid #cdd9e0;border-radius:13px;position:absolute;text-align:left;justify-content:flex-start;background:#fff;box-shadow:0 3px 6px #1437500b,0 1px 2px #14375008;padding:0 12px;gap:10px;transition:box-shadow .16s,border-color .16s;letter-spacing:-.25px}.entity:hover,.entity:focus-visible{border-color:var(--tone);box-shadow:0 0 0 3px var(--soft)}.entity b{font-size:15px;display:block;line-height:1.18;font-weight:600}.entity small{font-size:12.5px;line-height:1.3;color:var(--muted);display:block;margin-top:5px;letter-spacing:0;font-weight:400}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:35px;height:35px;border-radius:10px;color:var(--tone);background:var(--soft);flex:none}.entity.hub{background:#0d3343;color:white;border-color:#0d3343;box-shadow:0 0 0 5px #ccece6,0 5px 17px #075e5b21;cursor:default}.hub .ico{background:#204f55;color:#78f1c9}.entity.hub small{color:#a5e6d6}.entity.hub b{font-size:16px}.entity .copy{min-width:0;overflow-wrap:anywhere}
+.legend{position:absolute;left:20px;bottom:18px;gap:16px;color:#465c6a;font-size:13px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:22px;border-top:2px solid #68899a}.legend i.dash{border-top-style:dashed}.zoom{position:absolute;right:15px;bottom:12px;display:flex;align-items:center;background:white;border:1px solid var(--line);border-radius:9px;padding:2px;box-shadow:0 2px 4px #25415409}.zoom output{font-size:13px;min-width:45px;text-align:center;font-variant-numeric:tabular-nums}.zoom button:last-child{border-left:1px solid var(--line);border-radius:0 7px 7px 0}
+#edgehint{position:absolute;left:50%;top:6px;transform:translateX(-50%);color:#173d4a;background:#fff;border:1px solid #c6d7db;border-radius:7px;pointer-events:none;font-size:13px;padding:5px 9px;z-index:4;max-width:97%;width:max-content}
+aside{border-left:1px solid var(--line);overflow-y:auto}.profile{padding:23px 21px 19px}.cap{font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:1.05px;color:var(--tone);margin-bottom:12px}.profile h2{display:flex;align-items:center;gap:10px;line-height:1.2}.profile p{font-size:16px;line-height:1.48;color:#475c6a;margin-top:14px}.profile .typename{font-family:var(--mono);font-size:13px;color:#5a7180;margin-top:12px;overflow-wrap:anywhere}.modebar{gap:23px;padding:0 21px;border-bottom:1px solid var(--line)}.modebar button{border-bottom:3px solid transparent;font-size:14px;padding:10px 0;color:#607381}.modebar button[aria-pressed=true]{color:var(--teal);border-color:var(--teal)}.panel{padding:7px 21px 24px}.field{padding:11px 0;display:flex;gap:8px;font-size:13px;border-bottom:1px solid #ebeff2;justify-content:space-between;align-items:baseline;overflow-wrap:anywhere}.field .key{font-weight:550;font-family:var(--mono);font-size:13px;color:#234356;flex:none;max-width:60%}.field .val{color:#546779;text-align:right}.fieldlink{color:var(--teal);font-size:14px;gap:4px;text-align:right;border-radius:4px;display:inline-flex;overflow-wrap:anywhere}.tinytitle{font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:650;color:#647885;margin:18px 0 6px}.row{padding:8px 0;gap:8px}.row small{color:#57707e;margin-left:auto}.row svg{color:var(--tone)}.hint{font-size:13px;color:#536975;margin:12px 0}.pick{position:relative}.pick svg{position:absolute;right:12px;top:13px;pointer-events:none}.pick select{border:1px solid var(--line);background:#f8fafb;appearance:none;width:100%;border-radius:8px;padding:10px 34px 10px 10px;font-size:14px;overflow:hidden;text-overflow:ellipsis}
+#jsonpane{flex:1;min-height:0;overflow:auto;background:white}.jsonctrl{display:flex;align-items:center;flex-wrap:wrap;gap:10px;position:sticky;top:0;background:white;z-index:2;padding:12px 16px;border-bottom:1px solid var(--line)}.jsonctrl button{font-size:14px;color:var(--teal)}.jsonctrl span{margin-right:auto;color:var(--muted);font-size:13px}.tree{padding:14px 20px 40px;font-family:var(--mono);font-size:14px;line-height:1.65;overflow-wrap:anywhere}.tree summary{padding:5px 2px;color:#155c95}.tree summary:hover{background:#eef9f6}.tree .nest{margin-left:7px;padding-left:17px;border-left:1px solid #dae3e7}.tree .leaf{padding:3px 0 3px 15px;color:#035995}.tree .val{color:#08735e}.tree .ref{color:#7151a5}.tree .note{font-family:Arial,sans-serif;font-size:13px;color:#576b7a;margin-left:10px}.tree details[open]>summary .folded{display:none}.tree .keyjump{font-family:var(--mono);color:#753d9a;font-size:14px;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#c0b4db}.tree .focused>summary{background:#e2f5ee;color:#096557;border-radius:5px}.tree .folded{color:#687f8c}.tree summary{font-weight:550}
+#tour{background:#e6f8f2;border-bottom:1px solid #b9e4d8;padding:14px 21px 16px;color:#0f463d}.tourhead,.tourfoot{justify-content:space-between;gap:12px}.tourhead{font-weight:650;font-size:16px}.tourhead small{display:block;color:#006d58;font-weight:500}.tourfoot p{font-size:14px;max-width:520px}.tourfoot .flex{gap:5px}.tourfoot .btn{background:#095545;color:#fff;border-color:#095545;white-space:nowrap}
+#drawer,#dismiss,#veil,.mobile{display:none}
+@media(max-width:1200px){main{grid-template-columns:minmax(0,1fr) 305px}nav{display:none}#drawer,#dismiss{display:inline-flex}nav.visible{display:flex;position:fixed;inset:0 auto 0 0;width: min(330px,93vw);z-index:8}#veil.visible{display:block;position:fixed;inset:0;background:#0c233569;z-index:7}}
+@media(max-width:934px){main{display:block;height:auto;overflow:visible}aside{border:0;border-top:1px solid var(--line);overflow:visible}.profile{padding:19px 22px 10px}.graphpane{flex:none;height:625px}#jsonpane{flex:none;max-height:70dvh;min-height:320px}.mobile{display:inline-flex}.actions .sample,.brand span{display:none}.legend{gap:12px}.crumbs span{display:none}}
+@media(max-width:620px){header{height:61px;padding:0 14px}.brand{gap:8px}.brand b{font-size:19px}.actions{gap:8px}.actions .btn{padding:8px 10px}.actions .btn span,.crumbs h1,.legend,.zoom,#edgehint{display:none}.toolbar{padding:10px 12px;gap:6px}.crumbs{gap:5px}.toolbar .seg button{font-size:14px;padding:7px 9px}.graphpane{height:auto;background-size:15px 15px}#stage{position:relative;inset:auto;overflow:visible;cursor:auto;touch-action:auto;padding:18px 12px 16px}.mobgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mobgrid .entity{position:relative;padding:11px 9px;display:flex;align-items:center;justify-content:flex-start;gap:7px;min-width:0;border-radius:10px}.mobgrid .entity .ico{width:28px;height:28px;border-radius:7px}.mobgrid .entity .ico svg{width:17px}.mobgrid .entity b{font-size:14px}.mobgrid .entity small{font-size:12px;margin-top:4px}.mobgrid .hub{grid-column:1/-1;margin:0 auto;width:auto;padding:12px 24px;gap:12px}.mobgrid .hub b{font-size:16px}.moblabel{grid-column:1/-1;text-align:center;font-size:13px;color:#566d7d;display:flex;align-items:center;gap:10px;justify-content:center;margin-top:6px}.moblabel:before,.moblabel:after{content:"";height:1px;background:#c4d4dd;flex:1}.tourfoot{align-items:flex-end;flex-wrap:wrap}.tourfoot .flex{margin-left:auto}.tree{font-size:13px;padding:12px}.tree .nest{padding-left:8px}.tree .leaf{padding-left:5px}.tree summary{padding:9px 0}.jsonctrl span{flex-basis:100%}.field{padding:12px 0}.profile p{margin-top:10px}.search input{font-size:16px}.row,.navbtn{min-height:43px}.btn,.icon{min-height:40px}.brand svg{width:29px}.profile .cap{margin-bottom:8px}.profile .typename{margin-top:7px}}
+@media(max-width:385px){.mobgrid .entity:not(.hub) .ico{display:none}.mobgrid .entity:not(.hub){border-left:3px solid var(--tone)}.actions .btn{font-size:13px}.toolbar .seg button{font-size:13px;padding:6px}.actions .prime svg{display:none}}
+.entity.hub small{color:#abefde}.entity .copy small{overflow-wrap:anywhere}.entity .copy{line-height:1.12}.entity.compact{height:60px!important;padding:0 8px;gap:8px}.entity.compact .ico{width:27px;height:27px}.entity.compact b{font-size:14px}.entity.compact small{margin-top:2px;font-size:12px}.entity.compact .ico svg{width:17px}.legend span.instruct{color:#405467}.graphpane #empty{position:absolute;top:65%;text-align:center;width:100%;color:#506777;font-size:14px}.samplekey{font:12px var(--mono);margin-top:6px}
+@media(max-width:1400px){.legend span.instruct{display:none}}
+</style>
+</head><body>
+<header>
+<div class="brand"><svg width="34" height="36" viewBox="0 0 36 36" fill="#75f1c7" aria-hidden="true"><path d="M8 6L29 18 8 30ZM8 18H28" stroke="#75f1c7" stroke-width="2.6" fill="none"/><circle cx="8" cy="6" r="5"/><circle cx="8" cy="30" r="5"/><circle cx="28" cy="18" r="5"/><circle cx="8" cy="18" r="3"/></svg><b>GraphCRM</b><span>Enterprise SaaS schema</span></div>
+<div class="actions"><div class="sample">Fictional data</div><a class="btn" id="download" download="graphcrm-saas-schema.zip" aria-label="Download schema and sample ZIP" title="Download schema and sample ZIP"><i data-icon="Download"></i><span>Download</span></a><button class="btn prime" id="walk"><i data-icon="Play"></i>Trace a renewal</button></div>
+</header>
+<main>
+<div id="veil"></div>
+<nav id="types" aria-label="Record types"><div class="navtop"><div class="railhead"><h1>Record types</h1><span class="total">34</span><button id="dismiss" class="icon" aria-label="Close types"><i data-icon="X"></i></button></div><label class="search"><i data-icon="Search"></i><input type="search" placeholder="Find a type or field" aria-label="Find a type or field"></label></div><div class="catalog"></div>
+<div class="navfoot">By <a href="https://denologica.com" target="_blank" rel="noopener noreferrer">Chaim Jacobs · Denologica</a></div></nav>
+<section class="workspace" aria-label="Interactive schema">
+<div class="toolbar"><div class="crumbs"><button id="drawer" aria-label="Browse types" class="icon"><i data-icon="Menu"></i></button><button id="back" aria-label="Previous record" title="Previous record" class="icon"><i data-icon="Undo2"></i></button><h1 id="title"></h1><span id="count"></span></div>
+<div class="seg"><button id="mapMode" aria-pressed="true"><i data-icon="Network"></i>Map</button><button id="treeMode" aria-pressed="false"><i data-icon="Braces"></i>JSON tree</button></div></div>
+<div id="tour" hidden></div>
+<div class="graphpane"><div id="stage"></div><div id="edgehint" hidden></div><div class="legend"><span><i></i>Required</span><span><i class="dash"></i>Optional</span><span class="instruct">Select any record to follow its links</span></div><div class="zoom"><button id="minus" class="icon" aria-label="Zoom out"><i data-icon="Minus"></i></button><output>100%</output><button id="plus" class="icon" aria-label="Zoom in"><i data-icon="Plus"></i></button><button id="fit" title="Fit to view" class="icon" aria-label="Fit to view"><i data-icon="Maximize2"></i></button></div></div>
+<div id="jsonpane" hidden><div class="jsonctrl"><span id="treeLabel"></span><button id="expand">Expand all</button><button id="collapse">Collapse all</button></div><div class="tree"></div></div>
+</section>
+<aside aria-label="Record inspector"><div class="profile"></div><div class="modebar"><button id="fields" aria-pressed="true">Fields</button><button id="examples" aria-pressed="false">Example data</button></div><div class="panel"></div></aside>
+</main>
+<script>
+const icons={"Building2":"<path d=\"M10 12h4\"/><path d=\"M10 8h4\"/><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"/><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/>","UserRound":"<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>","UsersRound":"<path d=\"M18 21a8 8 0 0 0-16 0\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","Database":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/><path d=\"M3 12A9 3 0 0 0 21 12\"/>","Megaphone":"<path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\"/><path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\"/><path d=\"M8 6v8\"/>","Contact":"<path d=\"M16 2v2\"/><path d=\"M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2\"/><path d=\"M8 2v2\"/><circle cx=\"12\" cy=\"11\" r=\"3\"/><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/>","MousePointerClick":"<path d=\"M14 4.1 12 6\"/><path d=\"m5.1 8-2.9-.8\"/><path d=\"m6 12-1.9 2\"/><path d=\"M7.2 2.2 8 5.1\"/><path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\"/>","Send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/><path d=\"m21.854 2.147-10.94 10.939\"/>","Handshake":"<path d=\"m11 17 2 2a1 1 0 1 0 3-3\"/><path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\"/><path d=\"m21 3 1 11h-2\"/><path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\"/><path d=\"M3 4h8\"/>","Share2":"<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>","Target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","History":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","GitPullRequest":"<circle cx=\"18\" cy=\"18\" r=\"3\"/><circle cx=\"6\" cy=\"6\" r=\"3\"/><path d=\"M13 6h3a2 2 0 0 1 2 2v7\"/><line x1=\"6\" x2=\"6\" y1=\"9\" y2=\"21\"/>","MessagesSquare":"<path d=\"M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\"/><path d=\"M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1\"/>","ListChecks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","BadgeCheck":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"m9 12 2 2 4-4\"/>","Package":"<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/><path d=\"M12 22V12\"/><polyline points=\"3.29 7 12 12 20.71 7\"/><path d=\"m7.5 4.27 9 5.15\"/>","Tags":"<path d=\"M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z\"/><path d=\"M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193\"/><circle cx=\"10.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","ListOrdered":"<path d=\"M11 5h10\"/><path d=\"M11 12h10\"/><path d=\"M11 19h10\"/><path d=\"M4 4h1v5\"/><path d=\"M4 9h2\"/><path d=\"M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02\"/>","ScrollText":"<path d=\"M15 12h-5\"/><path d=\"M15 8h-5\"/><path d=\"M19 17V5a2 2 0 0 0-2-2H4\"/><path d=\"M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","PanelsTopLeft":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M9 21V9\"/>","KeyRound":"<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","Receipt":"<path d=\"M12 17V7\"/><path d=\"M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>","CreditCard":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"/><line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\"/>","LayoutDashboard":"<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>","Milestone":"<path d=\"M12 13v8\"/><path d=\"M12 3v3\"/><path d=\"M18.172 6a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z\"/>","ChartNoAxesColumn":"<path d=\"M5 21v-6\"/><path d=\"M12 21V3\"/><path d=\"M19 21V9\"/>","Ticket":"<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/><path d=\"M13 5v2\"/><path d=\"M13 17v2\"/><path d=\"M13 11v2\"/>","HeartPulse":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/><path d=\"M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"/>","RefreshCw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","TrendingUp":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","PanelLeft":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","Network":"<rect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3\"/><path d=\"M12 12V8\"/>","Braces":"<path d=\"M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1\"/><path d=\"M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","Play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","Maximize2":"<path d=\"M15 3h6v6\"/><path d=\"m21 3-7 7\"/><path d=\"m3 21 7-7\"/><path d=\"M9 21H3v-6\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Minus":"<path d=\"M5 12h14\"/>","Undo2":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","ArrowDownLeft":"<path d=\"M17 7 7 17\"/><path d=\"M17 17H7V7\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","Link2":"<path d=\"M9 17H7A5 5 0 0 1 7 7h2\"/><path d=\"M15 7h2a5 5 0 1 1 0 10h-2\"/><line x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\"/>","Expand":"<path d=\"m15 15 6 6\"/><path d=\"m15 9 6-6\"/><path d=\"M21 16v5h-5\"/><path d=\"M21 8V3h-5\"/><path d=\"M3 16v5h5\"/><path d=\"m3 21 6-6\"/><path d=\"M3 8V3h5\"/><path d=\"M9 9 3 3\"/>","Shrink":"<path d=\"m15 15 6 6m-6-6v4.8m0-4.8h4.8\"/><path d=\"M9 19.8V15m0 0H4.2M9 15l-6 6\"/><path d=\"M15 4.2V9m0 0h4.8M15 9l6-6\"/><path d=\"M9 4.2V9m0 0H4.2M9 9 3 3\"/>","Boxes":"<path d=\"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z\"/><path d=\"m7 16.5-4.74-2.85\"/><path d=\"m7 16.5 5-3\"/><path d=\"M7 16.5v5.17\"/><path d=\"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z\"/><path d=\"m17 16.5-5-3\"/><path d=\"m17 16.5 4.74-2.85\"/><path d=\"M17 16.5v5.17\"/><path d=\"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z\"/><path d=\"M12 8 7.26 5.15\"/><path d=\"m12 8 4.74-2.85\"/><path d=\"M12 13.5V8\"/>","Menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>"},guide={
+  "Accounts & people": {
+    "Account": {
+      "@id": "rec:identifier",
+      "@type": "Organization",
+      "name": "text",
+      "url?": "url",
+      "parentOrganization?": "→ Account",
+      "crm:accountType": "Customer | Prospect | Partner | Vendor",
+      "crm:segment?": "Enterprise | Mid-market | Small-business",
+      "crm:industry?": "text",
+      "crm:owner?": "→ Person",
+      "crm:region?": "text"
+    },
+    "Person": {
+      "@id": "rec:identifier",
+      "@type": [
+        "Person",
+        "crm:Contact"
+      ],
+      "name": "text",
+      "worksFor": "→ Account",
+      "jobTitle?": "text",
+      "email?": "email",
+      "knows?": "→ Person[]",
+      "crm:contactType": "Employee | Customer | Partner | Prospect",
+      "crm:connection_degree?": "1st | 2nd | 3rd+"
+    },
+    "BuyingRole": {
+      "@id": "rec:identifier",
+      "@type": [
+        "Role",
+        "crm:BuyingRole"
+      ],
+      "crm:person": "→ Person",
+      "crm:opportunity": "→ Opportunity",
+      "roleName": "Champion | Economic-buyer | Technical-evaluator | Procurement | Legal | Security | User",
+      "crm:position?": "Supportive | Neutral | Opposed | Unknown",
+      "startDate": "date",
+      "endDate?": "date"
+    },
+    "ContactPolicy": {
+      "@id": "rec:identifier",
+      "@type": "crm:ContactPolicy",
+      "crm:contact": "→ Person",
+      "crm:channel": "Email | Phone | LinkedIn | SMS",
+      "crm:purpose": "Sales | Marketing | Service",
+      "crm:status": "Allowed | Blocked | Unknown",
+      "crm:source": "text",
+      "crm:observedAt": "timestamp",
+      "crm:expiresAt?": "timestamp"
+    },
+    "SourceRecord": {
+      "@id": "rec:identifier",
+      "@type": "crm:SourceRecord",
+      "about": "→ Account or Person",
+      "crm:sourceSystem": "text",
+      "crm:externalId": "text",
+      "crm:observedAt": "timestamp",
+      "crm:fields": "text[]"
+    }
+  },
+  "Marketing & partners": {
+    "Campaign": {
+      "@id": "rec:identifier",
+      "@type": "crm:Campaign",
+      "name": "text",
+      "crm:owner": "→ Person",
+      "crm:channel": "Webinar | Partner | Email | Event | LinkedIn",
+      "startDate": "date",
+      "endDate?": "date"
+    },
+    "CampaignMember": {
+      "@id": "rec:identifier",
+      "@type": "crm:CampaignMember",
+      "crm:campaign": "→ Campaign",
+      "crm:contact": "→ Person",
+      "crm:status": "Targeted | Registered | Attended | Responded",
+      "crm:observedAt": "timestamp"
+    },
+    "IntentSignal": {
+      "@id": "rec:identifier",
+      "@type": "crm:IntentSignal",
+      "crm:account": "→ Account",
+      "crm:person?": "→ Person",
+      "crm:campaign?": "→ Campaign",
+      "crm:signalType": "Pricing-visit | Demo-request | Product-trial | Webinar",
+      "crm:source": "text",
+      "crm:observedAt": "timestamp"
+    },
+    "Outreach": {
+      "@id": "rec:identifier",
+      "@type": "crm:Outreach",
+      "crm:contact": "→ Person",
+      "crm:service": "→ Product",
+      "crm:owner": "→ Person",
+      "crm:stage": "New | Contacted | Replied | Discovery | Proposal | Won | Lost | Nurture | DoNotContact",
+      "crm:next?": "text",
+      "crm:due?": "date"
+    },
+    "ReferralPartner": {
+      "@id": "rec:identifier",
+      "@type": "crm:ReferralPartner",
+      "crm:contact": "→ Person",
+      "crm:service": "→ Product",
+      "crm:owner": "→ Person",
+      "crm:partnerType": "Reseller | Consultancy | Integrator | Advisor",
+      "crm:stage": "Identified | Connected | Active | Paused | Closed | DoNotContact",
+      "crm:next?": "text",
+      "crm:due?": "date"
+    },
+    "Referral": {
+      "@id": "rec:identifier",
+      "@type": "crm:Referral",
+      "crm:partner": "→ ReferralPartner",
+      "crm:account": "→ Account",
+      "crm:opportunity?": "→ Opportunity",
+      "crm:introducedOn": "date",
+      "crm:status": "Offered | Accepted | Declined"
+    }
+  },
+  "Pipeline & activity": {
+    "Opportunity": {
+      "@id": "rec:identifier",
+      "@type": "crm:Opportunity",
+      "name": "text",
+      "crm:account": "→ Account",
+      "crm:owner": "→ Person",
+      "crm:kind": "New | Expansion | Renewal",
+      "crm:stage": "Discovery | Evaluation | Security | Proposal | Contracting | Won | Lost",
+      "crm:forecast": "Pipeline | Best-case | Commit | Closed | Omitted",
+      "crm:targetClose": "date",
+      "crm:closedOn?": "date",
+      "crm:arrUSD": "money",
+      "crm:subscription?": "→ Subscription",
+      "crm:outreach?": "→ Outreach",
+      "crm:campaign?": "→ Campaign"
+    },
+    "StageUpdate": {
+      "@id": "rec:identifier",
+      "@type": [
+        "Action",
+        "crm:StageUpdate"
+      ],
+      "object": "→ Opportunity or Outreach",
+      "agent": "→ Person",
+      "crm:stage": "text",
+      "endTime": "timestamp",
+      "description?": "text"
+    },
+    "ReferralUpdate": {
+      "@id": "rec:identifier",
+      "@type": [
+        "Action",
+        "crm:ReferralUpdate"
+      ],
+      "object": "→ ReferralPartner",
+      "agent": "→ Person",
+      "crm:stage": "text",
+      "endTime": "timestamp"
+    },
+    "Activity": {
+      "@id": "rec:identifier",
+      "@type": "crm:Activity",
+      "crm:account": "→ Account",
+      "crm:owner": "→ Person",
+      "crm:participants": "→ Person[]",
+      "crm:opportunity?": "→ Opportunity",
+      "crm:channel": "Meeting | Call | Email | LinkedIn",
+      "crm:status": "Planned | Completed | Canceled",
+      "crm:occurredAt?": "timestamp",
+      "description": "text"
+    },
+    "Task": {
+      "@id": "rec:identifier",
+      "@type": [
+        "Action",
+        "crm:Task"
+      ],
+      "name": "text",
+      "agent": "→ Person",
+      "object": "→ Account or Opportunity or Ticket or Subscription",
+      "crm:due": "date",
+      "crm:status": "Open | Done | Canceled"
+    },
+    "Approval": {
+      "@id": "rec:identifier",
+      "@type": "crm:Approval",
+      "crm:opportunity": "→ Opportunity",
+      "crm:approver": "→ Person",
+      "crm:review": "Security | Legal | Procurement | Discount",
+      "crm:status": "Pending | Approved | Declined",
+      "crm:decidedAt?": "timestamp"
+    }
+  },
+  "Pricing & contracts": {
+    "Product": {
+      "@id": "rec:identifier",
+      "@type": [
+        "Service",
+        "crm:Product"
+      ],
+      "name": "text",
+      "provider": "→ Account",
+      "crm:sku": "text"
+    },
+    "PricePlan": {
+      "@id": "rec:identifier",
+      "@type": [
+        "Offer",
+        "crm:PricePlan"
+      ],
+      "itemOffered": "→ Product",
+      "crm:unit": "Seat | Workspace | Usage-unit",
+      "crm:period": "Month | Year",
+      "price": "money",
+      "priceCurrency": "USD"
+    },
+    "Quote": {
+      "@id": "rec:identifier",
+      "@type": "crm:Quote",
+      "crm:opportunity": "→ Opportunity",
+      "crm:revision": "positive",
+      "crm:status": "Draft | Sent | Accepted | Superseded | Expired",
+      "crm:validUntil": "date",
+      "crm:arrUSD": "money"
+    },
+    "QuoteLine": {
+      "@id": "rec:identifier",
+      "@type": "crm:QuoteLine",
+      "crm:quote": "→ Quote",
+      "crm:plan": "→ PricePlan",
+      "crm:quantity": "positive",
+      "crm:unitPriceUSD": "money",
+      "crm:discountPct": "percent"
+    },
+    "Contract": {
+      "@id": "rec:identifier",
+      "@type": [
+        "DigitalDocument",
+        "crm:Contract"
+      ],
+      "name": "text",
+      "crm:customer": "→ Account",
+      "crm:supplier": "→ Account",
+      "crm:quote": "→ Quote",
+      "crm:status": "Draft | Signed | Terminated | Expired",
+      "crm:signedOn?": "date",
+      "crm:start": "date",
+      "crm:end": "date",
+      "crm:noticeDays": "integer",
+      "crm:autoRenew": "boolean"
+    }
+  },
+  "Subscriptions & billing": {
+    "Subscription": {
+      "@id": "rec:identifier",
+      "@type": "crm:Subscription",
+      "crm:account": "→ Account",
+      "crm:contract": "→ Contract",
+      "crm:status": "Trial | Active | Suspended | Canceled | Expired",
+      "crm:start": "date",
+      "crm:end": "date",
+      "crm:billingCadence": "Monthly | Quarterly | Annual",
+      "crm:arrUSD": "money"
+    },
+    "SubscriptionItem": {
+      "@id": "rec:identifier",
+      "@type": "crm:SubscriptionItem",
+      "crm:subscription": "→ Subscription",
+      "crm:quoteLine": "→ QuoteLine",
+      "crm:plan": "→ PricePlan",
+      "crm:quantity": "positive",
+      "crm:unitPriceUSD": "money"
+    },
+    "Entitlement": {
+      "@id": "rec:identifier",
+      "@type": "crm:Entitlement",
+      "crm:subscriptionItem": "→ SubscriptionItem",
+      "crm:workspace": "→ Workspace",
+      "crm:feature": "text",
+      "crm:limit": "integer"
+    },
+    "Invoice": {
+      "@id": "rec:identifier",
+      "@type": "Invoice",
+      "customer": "→ Account",
+      "provider": "→ Account",
+      "crm:subscription": "→ Subscription",
+      "crm:invoiceNumber": "text",
+      "crm:periodStart": "date",
+      "crm:periodEnd": "date",
+      "crm:issuedOn": "date",
+      "crm:due": "date",
+      "crm:amountUSD": "money",
+      "crm:status": "Open | Paid | Past-due | Void"
+    },
+    "Payment": {
+      "@id": "rec:identifier",
+      "@type": "crm:Payment",
+      "crm:invoice": "→ Invoice",
+      "crm:amountUSD": "money",
+      "crm:status": "Pending | Settled | Failed | Refunded",
+      "crm:paidAt?": "timestamp"
+    }
+  },
+  "Adoption & service": {
+    "Workspace": {
+      "@id": "rec:identifier",
+      "@type": "crm:Workspace",
+      "name": "text",
+      "crm:account": "→ Account",
+      "crm:subscription": "→ Subscription",
+      "crm:region": "text",
+      "crm:goLive?": "date"
+    },
+    "Milestone": {
+      "@id": "rec:identifier",
+      "@type": "crm:Milestone",
+      "name": "text",
+      "crm:workspace": "→ Workspace",
+      "crm:owner": "→ Person",
+      "crm:target": "date",
+      "crm:completedOn?": "date"
+    },
+    "UsageSnapshot": {
+      "@id": "rec:identifier",
+      "@type": "crm:UsageSnapshot",
+      "crm:workspace": "→ Workspace",
+      "crm:windowStart": "date",
+      "crm:windowEnd": "date",
+      "crm:activeUsers": "integer",
+      "crm:assignedSeats": "integer",
+      "crm:events": "integer"
+    },
+    "Ticket": {
+      "@id": "rec:identifier",
+      "@type": "crm:SupportTicket",
+      "name": "text",
+      "crm:workspace": "→ Workspace",
+      "crm:reportedBy": "→ Person",
+      "crm:owner": "→ Person",
+      "crm:severity": "P1 | P2 | P3 | P4",
+      "crm:status": "Open | In-progress | Resolved",
+      "crm:openedAt": "timestamp",
+      "crm:resolvedAt?": "timestamp"
+    }
+  },
+  "Retention & growth": {
+    "HealthSnapshot": {
+      "@id": "rec:identifier",
+      "@type": "crm:HealthSnapshot",
+      "crm:account": "→ Account",
+      "crm:subscription": "→ Subscription",
+      "crm:owner": "→ Person",
+      "crm:asOf": "date",
+      "crm:health": "Green | Amber | Red | Unknown",
+      "crm:usage": "→ UsageSnapshot",
+      "crm:tickets?": "→ Ticket[]",
+      "crm:reason": "text"
+    },
+    "Renewal": {
+      "@id": "rec:identifier",
+      "@type": "crm:Renewal",
+      "crm:subscription": "→ Subscription",
+      "crm:opportunity": "→ Opportunity",
+      "crm:baselineArrUSD": "money",
+      "crm:noticeDeadline": "date",
+      "crm:health": "→ HealthSnapshot",
+      "crm:status": "Upcoming | Negotiating | Renewed | Churned"
+    },
+    "RevenueChange": {
+      "@id": "rec:identifier",
+      "@type": "crm:RevenueChange",
+      "crm:subscription": "→ Subscription",
+      "crm:opportunity?": "→ Opportunity",
+      "crm:kind": "New | Expansion | Contraction | Churn | Reactivation",
+      "crm:effectiveOn": "date",
+      "crm:beforeArrUSD": "money",
+      "crm:afterArrUSD": "money"
+    }
+  }
+}
+,data={
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "crm": "https://example.org/enterprise-crm/v1/",
+    "rec": "https://example.org/records/"
+  },
+  "@graph": [
+    {
+      "@id": "rec:ridge",
+      "@type": "Organization",
+      "name": "Ridge Components",
+      "parentOrganization": {
+        "@id": "rec:holdings"
+      },
+      "crm:accountType": "Customer",
+      "crm:segment": "Enterprise",
+      "crm:industry": "Manufacturing",
+      "crm:owner": {
+        "@id": "rec:ae"
+      },
+      "crm:region": "North America"
+    },
+    {
+      "@id": "rec:holdings",
+      "@type": "Organization",
+      "name": "Ridge Industrial Group",
+      "crm:accountType": "Customer",
+      "crm:segment": "Enterprise"
+    },
+    {
+      "@id": "rec:vendor",
+      "@type": "Organization",
+      "name": "Larkspur Cloud",
+      "crm:accountType": "Vendor"
+    },
+    {
+      "@id": "rec:partner",
+      "@type": "Organization",
+      "name": "Elm Street Advisory",
+      "crm:accountType": "Partner"
+    },
+    {
+      "@id": "rec:ae",
+      "@type": [
+        "Person",
+        "crm:Contact"
+      ],
+      "name": "Nora Blake",
+      "worksFor": {
+        "@id": "rec:vendor"
+      },
+      "jobTitle": "Account executive",
+      "crm:contactType": "Employee"
+    },
+    {
+      "@id": "rec:csm",
+      "@type": [
+        "Person",
+        "crm:Contact"
+      ],
+      "name": "Malik Shah",
+      "worksFor": {
+        "@id": "rec:vendor"
+      },
+      "jobTitle": "Customer success manager",
+      "crm:contactType": "Employee"
+    },
+    {
+      "@id": "rec:champion",
+      "@type": [
+        "Person",
+        "crm:Contact"
+      ],
+      "name": "Jo Park",
+      "worksFor": {
+        "@id": "rec:ridge"
+      },
+      "jobTitle": "Director of operations",
+      "crm:contactType": "Customer",
+      "knows": [
+        {
+          "@id": "rec:advisor"
+        }
+      ],
+      "crm:connection_degree": "2nd"
+    },
+    {
+      "@id": "rec:buyer",
+      "@type": [
+        "Person",
+        "crm:Contact"
+      ],
+      "name": "Robin Hale",
+      "worksFor": {
+        "@id": "rec:holdings"
+      },
+      "jobTitle": "CFO",
+      "crm:contactType": "Customer"
+    },
+    {
+      "@id": "rec:security",
+      "@type": [
+        "Person",
+        "crm:Contact"
+      ],
+      "name": "Dana Lee",
+      "worksFor": {
+        "@id": "rec:holdings"
+      },
+      "jobTitle": "Information security lead",
+      "crm:contactType": "Customer"
+    },
+    {
+      "@id": "rec:advisor",
+      "@type": [
+        "Person",
+        "crm:Contact"
+      ],
+      "name": "Avery Cole",
+      "worksFor": {
+        "@id": "rec:partner"
+      },
+      "jobTitle": "Managing partner",
+      "crm:contactType": "Partner"
+    },
+    {
+      "@id": "rec:role-champion",
+      "@type": [
+        "Role",
+        "crm:BuyingRole"
+      ],
+      "crm:person": {
+        "@id": "rec:champion"
+      },
+      "crm:opportunity": {
+        "@id": "rec:initial"
+      },
+      "roleName": "Champion",
+      "startDate": "2025-10-02"
+    },
+    {
+      "@id": "rec:role-buyer",
+      "@type": [
+        "Role",
+        "crm:BuyingRole"
+      ],
+      "crm:person": {
+        "@id": "rec:buyer"
+      },
+      "crm:opportunity": {
+        "@id": "rec:initial"
+      },
+      "roleName": "Economic-buyer",
+      "startDate": "2025-10-02"
+    },
+    {
+      "@id": "rec:role-security",
+      "@type": [
+        "Role",
+        "crm:BuyingRole"
+      ],
+      "crm:person": {
+        "@id": "rec:security"
+      },
+      "crm:opportunity": {
+        "@id": "rec:initial"
+      },
+      "roleName": "Security",
+      "startDate": "2025-10-02"
+    },
+    {
+      "@id": "rec:renewal-buyer",
+      "@type": [
+        "Role",
+        "crm:BuyingRole"
+      ],
+      "crm:person": {
+        "@id": "rec:buyer"
+      },
+      "crm:opportunity": {
+        "@id": "rec:renewal-deal"
+      },
+      "roleName": "Economic-buyer",
+      "startDate": "2026-09-02"
+    },
+    {
+      "@id": "rec:preferences",
+      "@type": "crm:ContactPolicy",
+      "crm:contact": {
+        "@id": "rec:champion"
+      },
+      "crm:channel": "Email",
+      "crm:purpose": "Marketing",
+      "crm:status": "Blocked",
+      "crm:source": "Preference center",
+      "crm:observedAt": "2026-08-12T16:00:00Z"
+    },
+    {
+      "@id": "rec:directory",
+      "@type": "crm:SourceRecord",
+      "about": {
+        "@id": "rec:ridge"
+      },
+      "crm:sourceSystem": "Customer directory",
+      "crm:externalId": "ORG-441",
+      "crm:observedAt": "2026-08-01T09:00:00Z",
+      "crm:fields": [
+        "name",
+        "parentOrganization"
+      ]
+    },
+    {
+      "@id": "rec:webinar",
+      "@type": "crm:Campaign",
+      "name": "Plant reporting workshop",
+      "crm:owner": {
+        "@id": "rec:ae"
+      },
+      "crm:channel": "Webinar",
+      "startDate": "2025-09-10",
+      "endDate": "2025-09-10"
+    },
+    {
+      "@id": "rec:attendee",
+      "@type": "crm:CampaignMember",
+      "crm:campaign": {
+        "@id": "rec:webinar"
+      },
+      "crm:contact": {
+        "@id": "rec:champion"
+      },
+      "crm:status": "Attended",
+      "crm:observedAt": "2025-09-10T17:00:00Z"
+    },
+    {
+      "@id": "rec:visit",
+      "@type": "crm:IntentSignal",
+      "crm:account": {
+        "@id": "rec:ridge"
+      },
+      "crm:signalType": "Pricing-visit",
+      "crm:source": "Account-level website analytics",
+      "crm:observedAt": "2025-09-11T12:12:00Z"
+    },
+    {
+      "@id": "rec:sales",
+      "@type": "crm:Outreach",
+      "crm:contact": {
+        "@id": "rec:champion"
+      },
+      "crm:service": {
+        "@id": "rec:platform"
+      },
+      "crm:owner": {
+        "@id": "rec:ae"
+      },
+      "crm:stage": "Won"
+    },
+    {
+      "@id": "rec:referrer",
+      "@type": "crm:ReferralPartner",
+      "crm:contact": {
+        "@id": "rec:advisor"
+      },
+      "crm:service": {
+        "@id": "rec:platform"
+      },
+      "crm:owner": {
+        "@id": "rec:ae"
+      },
+      "crm:partnerType": "Consultancy",
+      "crm:stage": "Active"
+    },
+    {
+      "@id": "rec:intro",
+      "@type": "crm:Referral",
+      "crm:partner": {
+        "@id": "rec:referrer"
+      },
+      "crm:account": {
+        "@id": "rec:ridge"
+      },
+      "crm:opportunity": {
+        "@id": "rec:initial"
+      },
+      "crm:introducedOn": "2025-09-15",
+      "crm:status": "Accepted"
+    },
+    {
+      "@id": "rec:initial",
+      "@type": "crm:Opportunity",
+      "name": "Ridge plant rollout",
+      "crm:account": {
+        "@id": "rec:ridge"
+      },
+      "crm:owner": {
+        "@id": "rec:ae"
+      },
+      "crm:kind": "New",
+      "crm:stage": "Won",
+      "crm:forecast": "Closed",
+      "crm:targetClose": "2025-12-20",
+      "crm:closedOn": "2025-12-15",
+      "crm:arrUSD": 144000,
+      "crm:outreach": {
+        "@id": "rec:sales"
+      },
+      "crm:campaign": {
+        "@id": "rec:webinar"
+      }
+    },
+    {
+      "@id": "rec:renewal-deal",
+      "@type": "crm:Opportunity",
+      "name": "2027 annual renewal",
+      "crm:account": {
+        "@id": "rec:ridge"
+      },
+      "crm:owner": {
+        "@id": "rec:ae"
+      },
+      "crm:kind": "Renewal",
+      "crm:stage": "Proposal",
+      "crm:forecast": "Best-case",
+      "crm:targetClose": "2026-12-15",
+      "crm:arrUSD": 144000,
+      "crm:subscription": {
+        "@id": "rec:annual"
+      }
+    },
+    {
+      "@id": "rec:growth",
+      "@type": "crm:Opportunity",
+      "name": "60 additional seats",
+      "crm:account": {
+        "@id": "rec:ridge"
+      },
+      "crm:owner": {
+        "@id": "rec:ae"
+      },
+      "crm:kind": "Expansion",
+      "crm:stage": "Discovery",
+      "crm:forecast": "Pipeline",
+      "crm:targetClose": "2027-02-01",
+      "crm:arrUSD": 36000,
+      "crm:subscription": {
+        "@id": "rec:annual"
+      }
+    },
+    {
+      "@id": "rec:won",
+      "@type": [
+        "Action",
+        "crm:StageUpdate"
+      ],
+      "object": {
+        "@id": "rec:initial"
+      },
+      "agent": {
+        "@id": "rec:ae"
+      },
+      "crm:stage": "Won",
+      "endTime": "2025-12-15T17:00:00Z"
+    },
+    {
+      "@id": "rec:activated",
+      "@type": [
+        "Action",
+        "crm:ReferralUpdate"
+      ],
+      "object": {
+        "@id": "rec:referrer"
+      },
+      "agent": {
+        "@id": "rec:ae"
+      },
+      "crm:stage": "Active",
+      "endTime": "2025-09-01T13:20:00Z"
+    },
+    {
+      "@id": "rec:review",
+      "@type": "crm:Activity",
+      "crm:account": {
+        "@id": "rec:ridge"
+      },
+      "crm:owner": {
+        "@id": "rec:csm"
+      },
+      "crm:participants": [
+        {
+          "@id": "rec:champion"
+        },
+        {
+          "@id": "rec:csm"
+        }
+      ],
+      "crm:opportunity": {
+        "@id": "rec:renewal-deal"
+      },
+      "crm:channel": "Meeting",
+      "crm:status": "Completed",
+      "crm:occurredAt": "2026-09-29T10:00:00Z",
+      "description": "Plant managers requested more shift-level training."
+    },
+    {
+      "@id": "rec:next",
+      "@type": [
+        "Action",
+        "crm:Task"
+      ],
+      "name": "Schedule shift training before renewal review",
+      "agent": {
+        "@id": "rec:csm"
+      },
+      "object": {
+        "@id": "rec:renewal-deal"
+      },
+      "crm:due": "2026-10-07",
+      "crm:status": "Open"
+    },
+    {
+      "@id": "rec:security-approved",
+      "@type": "crm:Approval",
+      "crm:opportunity": {
+        "@id": "rec:initial"
+      },
+      "crm:approver": {
+        "@id": "rec:security"
+      },
+      "crm:review": "Security",
+      "crm:status": "Approved",
+      "crm:decidedAt": "2025-12-08T15:00:00Z"
+    },
+    {
+      "@id": "rec:platform",
+      "@type": [
+        "Service",
+        "crm:Product"
+      ],
+      "name": "Plant Analytics",
+      "provider": {
+        "@id": "rec:vendor"
+      },
+      "crm:sku": "PA-ENT"
+    },
+    {
+      "@id": "rec:seat",
+      "@type": [
+        "Offer",
+        "crm:PricePlan"
+      ],
+      "itemOffered": {
+        "@id": "rec:platform"
+      },
+      "crm:unit": "Seat",
+      "crm:period": "Month",
+      "price": 50,
+      "priceCurrency": "USD"
+    },
+    {
+      "@id": "rec:accepted",
+      "@type": "crm:Quote",
+      "crm:opportunity": {
+        "@id": "rec:initial"
+      },
+      "crm:revision": 1,
+      "crm:status": "Accepted",
+      "crm:validUntil": "2025-12-20",
+      "crm:arrUSD": 144000
+    },
+    {
+      "@id": "rec:seats",
+      "@type": "crm:QuoteLine",
+      "crm:quote": {
+        "@id": "rec:accepted"
+      },
+      "crm:plan": {
+        "@id": "rec:seat"
+      },
+      "crm:quantity": 240,
+      "crm:unitPriceUSD": 50,
+      "crm:discountPct": 0
+    },
+    {
+      "@id": "rec:signed",
+      "@type": [
+        "DigitalDocument",
+        "crm:Contract"
+      ],
+      "name": "Ridge annual agreement",
+      "crm:customer": {
+        "@id": "rec:ridge"
+      },
+      "crm:supplier": {
+        "@id": "rec:vendor"
+      },
+      "crm:quote": {
+        "@id": "rec:accepted"
+      },
+      "crm:status": "Signed",
+      "crm:signedOn": "2025-12-15",
+      "crm:start": "2026-01-01",
+      "crm:end": "2026-12-31",
+      "crm:noticeDays": 60,
+      "crm:autoRenew": false
+    },
+    {
+      "@id": "rec:annual",
+      "@type": "crm:Subscription",
+      "crm:account": {
+        "@id": "rec:ridge"
+      },
+      "crm:contract": {
+        "@id": "rec:signed"
+      },
+      "crm:status": "Active",
+      "crm:start": "2026-01-01",
+      "crm:end": "2026-12-31",
+      "crm:billingCadence": "Quarterly",
+      "crm:arrUSD": 144000
+    },
+    {
+      "@id": "rec:licenses",
+      "@type": "crm:SubscriptionItem",
+      "crm:subscription": {
+        "@id": "rec:annual"
+      },
+      "crm:quoteLine": {
+        "@id": "rec:seats"
+      },
+      "crm:plan": {
+        "@id": "rec:seat"
+      },
+      "crm:quantity": 240,
+      "crm:unitPriceUSD": 50
+    },
+    {
+      "@id": "rec:access",
+      "@type": "crm:Entitlement",
+      "crm:subscriptionItem": {
+        "@id": "rec:licenses"
+      },
+      "crm:workspace": {
+        "@id": "rec:plant"
+      },
+      "crm:feature": "Named users",
+      "crm:limit": 240
+    },
+    {
+      "@id": "rec:q3",
+      "@type": "Invoice",
+      "customer": {
+        "@id": "rec:ridge"
+      },
+      "provider": {
+        "@id": "rec:vendor"
+      },
+      "crm:subscription": {
+        "@id": "rec:annual"
+      },
+      "crm:invoiceNumber": "INV-2026-003",
+      "crm:periodStart": "2026-07-01",
+      "crm:periodEnd": "2026-09-30",
+      "crm:issuedOn": "2026-07-01",
+      "crm:due": "2026-07-31",
+      "crm:amountUSD": 36000,
+      "crm:status": "Paid"
+    },
+    {
+      "@id": "rec:received",
+      "@type": "crm:Payment",
+      "crm:invoice": {
+        "@id": "rec:q3"
+      },
+      "crm:amountUSD": 36000,
+      "crm:status": "Settled",
+      "crm:paidAt": "2026-07-26T15:00:00Z"
+    },
+    {
+      "@id": "rec:plant",
+      "@type": "crm:Workspace",
+      "name": "Plant operations",
+      "crm:account": {
+        "@id": "rec:ridge"
+      },
+      "crm:subscription": {
+        "@id": "rec:annual"
+      },
+      "crm:region": "US",
+      "crm:goLive": "2026-01-10"
+    },
+    {
+      "@id": "rec:launch",
+      "@type": "crm:Milestone",
+      "name": "First production report",
+      "crm:workspace": {
+        "@id": "rec:plant"
+      },
+      "crm:owner": {
+        "@id": "rec:csm"
+      },
+      "crm:target": "2026-01-15",
+      "crm:completedOn": "2026-01-12"
+    },
+    {
+      "@id": "rec:september",
+      "@type": "crm:UsageSnapshot",
+      "crm:workspace": {
+        "@id": "rec:plant"
+      },
+      "crm:windowStart": "2026-09-01",
+      "crm:windowEnd": "2026-09-30",
+      "crm:activeUsers": 156,
+      "crm:assignedSeats": 210,
+      "crm:events": 18720
+    },
+    {
+      "@id": "rec:issue",
+      "@type": "crm:SupportTicket",
+      "name": "Delayed night shift report",
+      "crm:workspace": {
+        "@id": "rec:plant"
+      },
+      "crm:reportedBy": {
+        "@id": "rec:champion"
+      },
+      "crm:owner": {
+        "@id": "rec:csm"
+      },
+      "crm:severity": "P2",
+      "crm:status": "In-progress",
+      "crm:openedAt": "2026-09-28T06:00:00Z"
+    },
+    {
+      "@id": "rec:health",
+      "@type": "crm:HealthSnapshot",
+      "crm:account": {
+        "@id": "rec:ridge"
+      },
+      "crm:subscription": {
+        "@id": "rec:annual"
+      },
+      "crm:owner": {
+        "@id": "rec:csm"
+      },
+      "crm:asOf": "2026-09-30",
+      "crm:health": "Amber",
+      "crm:usage": {
+        "@id": "rec:september"
+      },
+      "crm:tickets": [
+        {
+          "@id": "rec:issue"
+        }
+      ],
+      "crm:reason": "156 of 240 licensed seats active. Night shift reporting issue open."
+    },
+    {
+      "@id": "rec:renewal",
+      "@type": "crm:Renewal",
+      "crm:subscription": {
+        "@id": "rec:annual"
+      },
+      "crm:opportunity": {
+        "@id": "rec:renewal-deal"
+      },
+      "crm:baselineArrUSD": 144000,
+      "crm:noticeDeadline": "2026-11-01",
+      "crm:health": {
+        "@id": "rec:health"
+      },
+      "crm:status": "Negotiating"
+    },
+    {
+      "@id": "rec:booked",
+      "@type": "crm:RevenueChange",
+      "crm:subscription": {
+        "@id": "rec:annual"
+      },
+      "crm:opportunity": {
+        "@id": "rec:initial"
+      },
+      "crm:kind": "New",
+      "crm:effectiveOn": "2026-01-01",
+      "crm:beforeArrUSD": 0,
+      "crm:afterArrUSD": 144000
+    }
+  ]
+}
+;
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],el=(k,cl)=>{const n=document.createElement(k);n.className=cl;return n};
+const icon=(n,z=18)=>'<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="'+z+'" height="'+z+'" viewBox="0 0 24 24">'+icons[n]+'</svg>';
+all('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
+$('#download').href='data:application/zip;base64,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';
+const definitions={
+Account:'A company you sell to, work with, or sell through. A subsidiary can link to its parent company.',
+Person:'A person at an account. The same person can have a different role in each deal.',
+BuyingRole:'Connects a person to one opportunity as a champion, buyer, evaluator or other decision maker.',
+ContactPolicy:'Records whether a specific channel is allowed for a particular purpose, with its source and date.',
+SourceRecord:'Shows where an account or person came from and which fields the source supplied.',
+Campaign:'An organized marketing effort with an owner, a channel and a start date.',
+CampaignMember:'Connects a person to a campaign and records how they responded.',
+IntentSignal:'An observed action, such as a pricing visit. The account may be known even when the visitor is anonymous.',
+Outreach:'Tracks sales follow-up with a contact for a specific product.',
+ReferralPartner:'Tracks a contact’s relationship with your partner program separately from direct sales.',
+Referral:'One introduction from a partner to an account, optionally linked to a deal.',
+Opportunity:'A potential sale, renewal or expansion. Its forecast amount stays separate from active revenue.',
+StageUpdate:'A dated change to the stage of a deal or outreach record, including who made the change.',
+ReferralUpdate:'A change to a referral partner’s stage. It leaves the direct sales stage untouched.',
+Activity:'A planned or completed interaction with people at an account, such as a call or meeting.',
+Task:'Work assigned to a person, with a deadline and a link to the record it concerns.',
+Approval:'Tracks who reviews a deal and whether the review is pending, approved or declined.',
+Product:'A service the vendor sells. Its price plans define how customers pay for it.',
+PricePlan:'Sets a price, unit and billing period for a product.',
+Quote:'One version of a proposed offer for a deal. Individual quote lines hold the quantities and prices.',
+QuoteLine:'One item on a quote, including the plan, quantity, unit price and discount.',
+Contract:'Records the terms between supplier and customer and points back to the accepted quote.',
+Subscription:'What a customer has signed up for, how long it runs and how much recurring revenue it represents.',
+SubscriptionItem:'A purchased item under a subscription, tied to the original quote line and pricing plan.',
+Entitlement:'Defines which feature a workspace can use and the limit the customer purchased.',
+Invoice:'The amount billed for a particular service period on a subscription.',
+Payment:'Money applied to an invoice. An invoice may have multiple payments.',
+Workspace:'The customer environment where the product is used, measured and supported.',
+Milestone:'A delivery goal with an owner, target date and optional completion date.',
+UsageSnapshot:'A measurement of activity in one workspace over a specific time window.',
+Ticket:'A customer issue with a reporter, an owner and a severity level.',
+HealthSnapshot:'A dated assessment of a subscription, backed by usage and any relevant support tickets.',
+Renewal:'Links the current subscription, the proposed next deal and the customer’s health at renewal time.',
+RevenueChange:'Records recurring revenue before and after a change takes effect. A forecast alone creates no change.'};
+const glyphs='Building2 UserRound UsersRound ShieldCheck Database Megaphone Contact MousePointerClick Send Handshake Share2 Target History GitPullRequest MessagesSquare ListChecks BadgeCheck Package Tags FileText ListOrdered ScrollText Layers PanelsTopLeft KeyRound Receipt CreditCard LayoutDashboard Milestone ChartNoAxesColumn Ticket HeartPulse RefreshCw TrendingUp'.split(' ');
+const palette=[['#2466b0','#e7f1ff'],['#925120','#fff0df'],['#7950b6','#f1eaff'],['#b04468','#ffe9ef'],['#087863','#def6ee'],['#087597','#e0f4fa'],['#aa511c','#ffecdb']];
+const kinds={},types=[],edges=[],records=data['@graph'],groups=Object.keys(guide);
+const clean=k=>k.replace('?','').replace('crm:',''),friendly=k=>k.replace(/([a-z])([A-Z])/g,'$1 $2').replace('Arr USD','ARR USD');
+groups.forEach((group,i)=>Object.entries(guide[group]).forEach(([k,def])=>{
+ const [a,b]=palette[i];kinds[k]={group,def,style:'--tone:'+a+';--soft:'+b,glyph:glyphs[types.length],rows:records.filter(n=>JSON.stringify(n['@type'])===JSON.stringify(def['@type']))};types.push(k);
+ for(const [p,d] of Object.entries(def))if(typeof d==='string'&&d.startsWith('→'))for(const target of d.slice(2).replace('[]','').split(' or '))edges.push({a:k,b:target,key:p.replace('?',''),optional:p.endsWith('?'),many:d.endsWith('[]')})
+}));
+const byId=Object.fromEntries(records.map(r=>[r['@id'],types.find(k=>kinds[k].rows.includes(r))]));
+function refs(k){const m=new Map;edges.forEach(e=>{if(e.a===k||e.b===k){let other=e.a===k?e.b:e.a;if(!m.has(other))m.set(other,[]);m.get(other).push(e)}});return [...m.entries()]}
+const displayNames={annual:'$144k per year',initial:'Initial sale',growth:'60 extra seats','renewal-deal':'2027 proposal',renewal:'In negotiation',health:'Amber',q3:'$36k paid',september:'156 active users',issue:'Night shift delay',booked:'New business',licenses:'240 seats',access:'240 user limit',signed:'2026 terms',plant:'Plant operations',holdings:'Ridge Industrial',vendor:'Larkspur Cloud',next:'Shift training',review:'Sept 29 meeting',webinar:'Plant workshop',accepted:'Accepted',seats:'240 seats',seat:'$50 per month'};
+const recordLabel=id=>displayNames[id.slice(4)]||records.find(r=>r['@id']===id).name||id.slice(4);
+const currentRecord=()=>selectedId||kinds[current].rows[0]['@id'];
+const recordLinks=records.flatMap(r=>Object.entries(r).flatMap(([key,value])=>[value].flat().filter(v=>v&&v['@id']).map(v=>{
+ const a=byId[r['@id']],b=byId[v['@id']],edge=edges.find(e=>e.a===a&&e.b===b&&e.key===key);
+ if(!edge)throw Error('Unknown relationship '+key);
+ return {...edge,from:r['@id'],to:v['@id']};
+})));
+function neighbors(){
+ if(style==='fields')return refs(current);
+ const id=currentRecord(),m=new Map();
+ recordLinks.filter(l=>l.from===id||l.to===id).forEach(l=>{const end=l.from===id?l.to:l.from;if(!m.has(end))m.set(end,[]);m.get(end).push({...l,destination:end})});
+ return [...m].map(([key,list])=>[byId[key],list]);
+}
+const topics={Account:'Customer',Contract:'Agreed terms',Invoice:'Billing period',SubscriptionItem:'Purchased units',Workspace:'Product access',Opportunity:'Potential sale',Task:'Work to do',Renewal:'Next term',HealthSnapshot:'Customer health',RevenueChange:'Change in ARR'};
+function brief(k,es){
+ if(style==='example')return recordLabel(es[0].destination);
+ if(current==='Subscription')return topics[k];
+ return clean(es[0].key)+(es[0].many?'[]':'')+(es.length>1?' +'+(es.length-1):'')
+}
+function relatedTile(k,es){
+ const btn=tile(k,false,brief(k,es));
+ if(style==='example')btn.dataset.id=es[0].destination;
+ return btn
+}
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const ico=k=>'<span class="ico">'+icon(kinds[k].glyph,20)+'</span>';
+let current='Subscription',mode='map',style='fields',selectedId='',stack=[],walk=-1,zoom=1,panX=0,panY=0,baseW,baseH,drag=null;
+const search=$('input'),stage=$('#stage'),small=()=>matchMedia('(max-width:620px)').matches;
+const navGroups=new Set([kinds[current].group]);
+function nav(){
+ const phrase=search.value.trim().toLowerCase(),cat=$('.catalog');cat.replaceChildren();
+ for(const [i,group] of groups.entries()){
+  const entries=Object.keys(guide[group]).filter(k=>!phrase||[group,k,...Object.keys(kinds[k].def)].join(' ').toLowerCase().includes(phrase));
+  if(!entries.length)continue;
+  const d=el('details','group');d.style.setProperty('--tone',palette[i][0]);d.open=!!phrase||navGroups.has(group);
+  d.innerHTML='<summary><i></i>'+group+icon('ChevronRight',16)+'</summary>'+entries.map(k=>'<button class="navbtn" data-pick="'+k+'" aria-current="'+(k===current)+'">'+icon(kinds[k].glyph,16)+friendly(k)+'</button>').join('');
+  d.ontoggle=()=>{if(!phrase&&d.isConnected){if(d.open)navGroups.add(group);else navGroups.delete(group)}};cat.append(d)
+ }
+ if(!cat.childElementCount)cat.textContent='No matching records.';
+}
+function drawer(open){$('#types').classList.toggle('visible',open);$('#veil').classList.toggle('visible',open);if(open)search.focus()}
+$('#drawer').onclick=()=>drawer(true);$('#veil').onclick=$('#dismiss').onclick=()=>drawer(false);
+search.oninput=nav;
+search.onkeydown=e=>{if(e.key==='Enter')$('.navbtn')?.click()};
+function choice(k,options={}){
+ if(!kinds[k])return;
+ if(!options.back&&(k!==current||options.id&&selectedId!==options.id))stack.push([current,selectedId,style,mode]);
+ current=k;selectedId=options.id||'';if(selectedId)style='example';if(!options.touring)walk=-1;
+ search.value='';navGroups.add(kinds[k].group);drawer(false);render();
+ const cat=$('.catalog'),n=$('.navbtn[aria-current=true]');
+ if(n&&n.offsetParent){const box=n.getBoundingClientRect(),r=cat.getBoundingClientRect();if(box.bottom>r.bottom||box.top<r.top)cat.scrollTop+=box.top-r.top-cat.clientHeight/2}
+ if(innerWidth<=934&&!options.stay)window.scrollTo({top:0,behavior:'instant'});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b)choice(b.dataset.pick,{id:b.dataset.id})});
+$('#back').onclick=()=>{if(!stack.length)return;let [k,id,s,m]=stack.pop();mode=m;style=s;choice(k,{id,back:true})};
+function refButton(k,id='',label=friendly(k)){return '<button class="fieldlink" data-pick="'+k+'" data-id="'+id+'">'+esc(label)+icon('Link2',14)+'</button>'}
+const titleCase=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function inspector(){
+ const t=kinds[current],example=style==='example', n=t.rows.find(r=>r['@id']===selectedId)||t.rows[0];
+ const panel=$('.panel');
+ $('.profile').style.cssText=t.style;
+ $('.profile').innerHTML='<div class="cap">'+t.group+'</div><h2>'+ico(current)+friendly(current)+'</h2><div class="typename">'+[t.def['@type']].flat().join(' + ')+'</div><p>'+definitions[current]+'</p>';
+ $('#fields').setAttribute('aria-pressed',!example);$('#examples').setAttribute('aria-pressed',example);
+ let html=example?'<div class="tinytitle">Fictional record</div><div class="pick"><select aria-label="Example record">'+t.rows.map(x=>'<option value="'+x['@id']+'" '+(x===n?'selected':'')+'>'+esc(x.name||x['@id'])+'</option>').join('')+'</select>'+icon('ChevronDown',16)+'</div>':'<p class="hint">? Optional field &nbsp; · &nbsp; [] Multiple values</p>';
+ for(const [p,d] of Object.entries(example?n:t.def)){
+  if(p==='@type')continue;
+  let content;
+  if(example)content=[d].flat().map(v=>typeof v==='object'?refButton(byId[v['@id']],v['@id'],v['@id']):esc(v)).join(', ');
+  else if(d.startsWith('→'))content=d.slice(2).replace('[]','').split(' or ').map(v=>refButton(v)).join(' or ')+(d.endsWith('[]')?' []':'');
+  else content=esc(d.replaceAll(' | ',' / '));
+  html+='<div class="field"><span class="key">'+p.replace('crm:','')+'</span><span class="val">'+content+'</span></div>';
+ }
+ if(!example){
+  const linked=edges.filter(e=>e.b===current);
+  html+='<div class="tinytitle">Referenced by · '+linked.length+'</div>'+linked.map(e=>'<button class="row" style="'+kinds[e.a].style+'" data-pick="'+e.a+'">'+icon(kinds[e.a].glyph,16)+friendly(e.a)+'<small>'+clean(e.key)+'</small></button>').join('')
+ }
+ panel.innerHTML=html;
+ if(example)$('.panel select').onchange=e=>{selectedId=e.target.value;walk=-1;showTour();inspector();refresh()};
+ $('aside').scrollTop=0;
+}
+function detail(name,list){
+ return list.map(e=>e.a+'.'+e.key+' → '+e.b+(e.many?'[]':'')+(e.optional?' (optional)':'')).join(' · ')
+}
+function tile(k,home,desc){
+ const btn=el('button','entity'+(home?' hub':''));btn.type='button';btn.style.cssText=kinds[k].style;
+ if(!home)btn.dataset.pick=k;
+ else{btn.setAttribute('aria-current','true');btn.title='View record details';btn.onclick=()=>{if(innerWidth<=934)$('aside').scrollIntoView({behavior:'smooth'});else $('#fields').click()}}
+ btn.innerHTML=ico(k)+'<span class="copy"><b>'+friendly(k)+'</b><small>'+esc(desc)+'</small></span>';return btn
+}
+function paint(){
+ if(mode!=='map')return;
+ const pairs=neighbors(),hint=$('#edgehint');hint.hidden=true;stage.replaceChildren();
+ const isOut=e=>style==='example'?e.from===currentRecord():e.a===current;
+ const outs=pairs.filter(([k,v])=>v.some(isOut)),ins=pairs.filter(([k,v])=>!v.some(isOut));
+ if(small()){
+  const grid=el('div','mobgrid');grid.append(tile(current,true,style==='example'?recordLabel(currentRecord()):'View fields and example'));
+  for(const [label,ls]of [['Links to',outs],['Referenced by',ins]]){
+   if(!ls.length)continue;grid.append(el('div','moblabel'));grid.lastChild.textContent=label;
+   for(const [k,es] of ls){const b=relatedTile(k,es);b.title=detail(k,es);grid.append(b)}
+  }stage.append(grid);return
+ }
+ const world=el('div','world'),sw=stage.clientWidth,sh=stage.clientHeight;
+ const left=[...outs],right=[...ins];while(left.length<right.length-1)left.push(right.shift());while(right.length<left.length-1)right.unshift(left.pop());
+ const dense=pairs.length>12;
+ baseW=Math.max(654,sw);baseH=Math.max((dense?70:91)*Math.max(left.length,right.length)+36,Math.min(810,Math.max(sh,420)));
+ const W=baseW,H=baseH,cx=W/2,cy=H/2,tw=Math.min(195,Math.max(164,W*.227)),th=76,hw=tw+8,hh=92;
+ world.style.cssText='width:'+W+'px;height:'+H+'px';
+ let paths='<defs><marker id="arr" orient="auto-start-reverse" markerWidth="8" markerHeight="8" refX="7" refY="4" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#698799"/></marker></defs>';
+ const place=(btn,x,y,w,h)=>{Object.assign(btn.style,{left:(x-w/2)+'px',top:(y-h/2)+'px',width:w+'px',height:h+'px'});world.append(btn)};
+ const center=tile(current,true,style==='example'?recordLabel(currentRecord()):Object.keys(kinds[current].def).length+' fields');place(center,cx,cy,hw,hh);
+ for(const [index,col] of [left,right].entries()){
+  const sign=index?1:-1, x=index?W-tw/2-21:tw/2+21;
+  const pitch=Math.min(155,(H-36)/col.length);
+  col.forEach(([k,es],i)=>{
+   const d=i-(col.length-1)/2,y=cy+d*pitch,e=es[0],out=es.some(isOut),reverse=es.some(l=>style==='example'?l.to===currentRecord():l.b===current),isOpt=es.every(a=>a.optional);
+   const a=cx+sign*(hw/2+6),b=x-sign*(tw/2+4),mid=(a+b)/2,sy=cy+d*Math.min(17,67/Math.max(1,col.length-1));
+   const line='M'+a+' '+sy+' C'+mid+' '+sy+' '+mid+' '+y+' '+b+' '+y;
+   const id='edge'+index+'_'+i;
+   paths+='<path id="'+id+'" d="'+line+'" fill="none" stroke="#89a3b4" stroke-width="1.7" '+(isOpt?'stroke-dasharray="5 5" ':'')+(out?'marker-end="url(#arr)" ':'')+(reverse?'marker-start="url(#arr)" ':'')+'/>';
+   const btn=relatedTile(k,es);if(dense)btn.classList.add('compact');
+   btn.setAttribute('aria-label',detail(k,es)+' · Inspect '+k);
+   const mark=on=>{const path=document.getElementById(id);if(!path)return;path.setAttribute('stroke',on?'#007661':'#89a3b4');path.setAttribute('stroke-width',on?'3':'1.7');hint.hidden=!on;hint.textContent=detail(k,es)};
+   btn.onmouseenter=btn.onfocus=()=>mark(true);btn.onmouseleave=btn.onblur=()=>mark(false);
+   place(btn,x,y,tw,dense?60:th)
+  })
+ }
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','connections');svg.setAttribute('width',W);svg.setAttribute('height',H);svg.innerHTML=paths;world.prepend(svg);stage.append(world);fit()
+}
+function transform(){if(!$('.world'))return;$('.world').style.transform='translate('+((stage.clientWidth-baseW*zoom)/2+panX)+'px,'+((stage.clientHeight-baseH*zoom)/2+panY)+'px) scale('+zoom+')';$('output').textContent=Math.round(zoom*100)+'%'}
+function fit(){zoom=Math.min(1,stage.clientWidth/baseW,stage.clientHeight/baseH);panX=panY=0;transform()}
+$('#plus').onclick=()=>{zoom=Math.min(2,zoom*1.18);transform()};$('#minus').onclick=()=>{zoom=Math.max(.28,zoom/1.18);transform()};$('#fit').onclick=fit;
+stage.onpointerdown=e=>{if(small()||e.target.closest('button'))return;drag=[e.clientX-panX,e.clientY-panY];stage.setPointerCapture(e.pointerId);stage.classList.add('grab')};
+stage.onpointermove=e=>{if(drag){panX=e.clientX-drag[0];panY=e.clientY-drag[1];transform()}};
+stage.onpointerup=stage.onpointercancel=()=>{drag=null;stage.classList.remove('grab')};
+function tree(){
+ const example=style==='example',box=$('.tree'),sample=selectedId||kinds[current].rows[0]['@id'];
+ $('#treeLabel').textContent=example?'Fictional JSON-LD · 47 records':'Field guide · ? optional · → reference · [] list';
+ function draw(key,v,lvl=0,arr=false,comma=''){
+  const label=arr?'<span class="note">'+key+'</span> ':key===null?'':esc(JSON.stringify(key))+': ';
+  if(!v||typeof v!=='object'){
+   const row=el('div','leaf');
+   const text=esc(JSON.stringify(v));
+   let value='<span class="val">'+text+'</span>';
+   if(example&&key==='@id'&&byId[v]&&lvl>3)value='<button class="keyjump" data-pick="'+byId[v]+'" data-id="'+v+'">'+text+'</button>';
+   if(!example&&typeof v==='string'&&v.startsWith('→'))value='<span class="ref">'+text.replace(/[A-Za-z]+/g,s=>kinds[s]?'<button class="keyjump" data-pick="'+s+'">'+s+'</button>':s)+'</span>';
+   row.innerHTML=label+value+comma;return row
+  }
+  const entries=Object.entries(v),array=Array.isArray(v),b=array?'[':'{',end=array?']':'}';
+  const focus=example?lvl===2&&v['@id']===sample:key===current;
+  const branch=el('details',focus?'focused':''),inner=el('div','nest');
+  branch.open=!lvl||focus||(!example&&key===kinds[current].group)||(example&&key==='@graph');
+  const hint=example&&lvl===2&&v['@id']?byId[v['@id']]+' · '+(v.name||v['@id']):v['@type']?[v['@type']].flat().join(' + '):v['@id']||entries.length+' '+(array?'items':'keys');
+  branch.innerHTML='<summary>'+label+b+'<span class="folded">…'+end+comma+'<span class="note">'+esc(hint)+'</span></span></summary>';
+  if(lvl===2&&((example&&byId[v['@id']])||(!example&&kinds[key]))){
+   branch.firstChild.onclick=()=>{
+    if(branch.open)return;
+    const active=example?byId[v['@id']]:key;
+    stack.push([current,selectedId,style,mode]);$('#back').disabled=false;
+    current=active;selectedId=example?v['@id']:'';navGroups.add(kinds[current].group);nav();inspector();titles();
+    all('.focused').forEach(n=>n.classList.remove('focused'));branch.classList.add('focused');walk=-1;showTour();
+   }
+  }
+  entries.forEach(([k,x],i)=>inner.append(draw(k,x,lvl+1,array,i===entries.length-1?'':',')));
+  branch.append(inner,document.createTextNode(end+comma));return branch
+ }
+ box.replaceChildren(draw(null,example?data:guide));
+ const f=$('.focused'),pane=$('#jsonpane');if(f)pane.scrollTop+=f.getBoundingClientRect().top-pane.getBoundingClientRect().top-120;
+}
+$('#expand').onclick=()=>{all('.tree details').forEach(d=>d.open=true);$('#jsonpane').scrollTop=0};
+$('#collapse').onclick=()=>{all('.tree details').forEach((d,i)=>d.open=i===0);$('#jsonpane').scrollTop=0};
+const tour=[
+ ['rec:annual','What has Ridge bought?','Ridge Components has a $144,000 annual subscription. Its terms, usage and renewal all point to this same record.'],
+ ['rec:renewal','What’s up for renewal?','The renewal links the active subscription to a proposed deal for next year and a dated customer health review.'],
+ ['rec:health','Why is health amber?','The review links to two pieces of evidence. September usage is low and a support ticket is still open.'],
+ ['rec:september','How many seats are in use?','156 people used the product in September. Of 240 purchased seats, 210 were assigned. There are 30 seats available for another team.'],
+ ['rec:issue','What’s getting in the way?','Jo Park reported a delay in night shift reporting. Ask whether the delay affects adoption before assuming it explains the gap.'],
+ ['rec:growth','Should we sell another 60 seats?','The $36,000 expansion is still in discovery. Check whether the 30 available licenses can transfer before quoting all 60.']
+];
+function showTour(){
+ const pane=$('#tour');pane.hidden=walk<0;if(walk<0)return;
+ const [key,qst,desc]=tour[walk];
+ pane.innerHTML='<div class="tourhead"><div><small>Fictional account · '+(walk+1)+' of '+tour.length+'</small>'+qst+'</div><button class="icon" id="quit" aria-label="End walkthrough">'+icon('X')+'</button></div><div class="tourfoot"><p>'+desc+'</p><div class="flex"><button class="icon" aria-label="Previous step" id="prev" '+(walk===0?'disabled':'')+'>'+icon('ChevronLeft')+'</button><button class="btn" id="next">'+(walk===tour.length-1?'Finish':'Next')+'</button></div></div>';
+ $('#prev').onclick=()=>go(walk-1);$('#next').onclick=()=>go(walk+1);$('#quit').onclick=endTour;
+}
+function go(i){if(!tour[i])return endTour();walk=i;mode='map';const id=tour[i][0];choice(byId[id],{id,touring:true})}
+function endTour(){walk=-1;showTour();paint()}
+$('#walk').onclick=()=>go(0);
+function titles(){
+ $('#title').textContent=friendly(current);const n=neighbors().length;
+ $('#count').textContent=n+' linked '+(style==='fields'?'type':'record')+(n===1?'':'s');
+}
+function refresh(){titles();mode==='map'?paint():tree()}
+function render(){
+ $('#back').disabled=!stack.length;nav();showTour();inspector();
+ $('#mapMode').setAttribute('aria-pressed',mode==='map');$('#treeMode').setAttribute('aria-pressed',mode==='tree');
+ $('.graphpane').hidden=mode!=='map';$('#jsonpane').hidden=mode==='map';
+ refresh()
+}
+$('#mapMode').onclick=()=>{mode='map';render()};$('#treeMode').onclick=()=>{mode='tree';render()};
+$('#fields').onclick=()=>{style='fields';selectedId='';inspector();refresh()};
+$('#examples').onclick=()=>{style='example';inspector();refresh()};
+document.onkeydown=e=>{if(e.key==='Escape'){drawer(false);endTour()}};
+render();
+let bounds='';
+new ResizeObserver(()=>{const next=stage.clientWidth+'/'+(small()?0:stage.clientHeight);if(bounds!==next&&stage.clientWidth){bounds=next;paint()}}).observe(stage)
+</script>
+</body></html>

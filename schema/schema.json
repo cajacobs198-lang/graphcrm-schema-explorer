@@ -1,0 +1,2087 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/enterprise-crm/v1/schema.json",
+  "title": "Enterprise SaaS CRM example graph",
+  "type": "object",
+  "properties": {
+    "@context": {
+      "const": {
+        "@vocab": "https://schema.org/",
+        "crm": "https://example.org/enterprise-crm/v1/",
+        "rec": "https://example.org/records/"
+      }
+    },
+    "@graph": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/Account"
+          },
+          {
+            "$ref": "#/$defs/Person"
+          },
+          {
+            "$ref": "#/$defs/BuyingRole"
+          },
+          {
+            "$ref": "#/$defs/ContactPolicy"
+          },
+          {
+            "$ref": "#/$defs/SourceRecord"
+          },
+          {
+            "$ref": "#/$defs/Campaign"
+          },
+          {
+            "$ref": "#/$defs/CampaignMember"
+          },
+          {
+            "$ref": "#/$defs/IntentSignal"
+          },
+          {
+            "$ref": "#/$defs/Outreach"
+          },
+          {
+            "$ref": "#/$defs/ReferralPartner"
+          },
+          {
+            "$ref": "#/$defs/Referral"
+          },
+          {
+            "$ref": "#/$defs/Opportunity"
+          },
+          {
+            "$ref": "#/$defs/StageUpdate"
+          },
+          {
+            "$ref": "#/$defs/ReferralUpdate"
+          },
+          {
+            "$ref": "#/$defs/Activity"
+          },
+          {
+            "$ref": "#/$defs/Task"
+          },
+          {
+            "$ref": "#/$defs/Approval"
+          },
+          {
+            "$ref": "#/$defs/Product"
+          },
+          {
+            "$ref": "#/$defs/PricePlan"
+          },
+          {
+            "$ref": "#/$defs/Quote"
+          },
+          {
+            "$ref": "#/$defs/QuoteLine"
+          },
+          {
+            "$ref": "#/$defs/Contract"
+          },
+          {
+            "$ref": "#/$defs/Subscription"
+          },
+          {
+            "$ref": "#/$defs/SubscriptionItem"
+          },
+          {
+            "$ref": "#/$defs/Entitlement"
+          },
+          {
+            "$ref": "#/$defs/Invoice"
+          },
+          {
+            "$ref": "#/$defs/Payment"
+          },
+          {
+            "$ref": "#/$defs/Workspace"
+          },
+          {
+            "$ref": "#/$defs/Milestone"
+          },
+          {
+            "$ref": "#/$defs/UsageSnapshot"
+          },
+          {
+            "$ref": "#/$defs/Ticket"
+          },
+          {
+            "$ref": "#/$defs/HealthSnapshot"
+          },
+          {
+            "$ref": "#/$defs/Renewal"
+          },
+          {
+            "$ref": "#/$defs/RevenueChange"
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "@context",
+    "@graph"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Link": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        }
+      },
+      "required": [
+        "@id"
+      ],
+      "additionalProperties": false
+    },
+    "Account": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "Organization"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "parentOrganization": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Account"
+          ]
+        },
+        "crm:accountType": {
+          "enum": [
+            "Customer",
+            "Prospect",
+            "Partner",
+            "Vendor"
+          ]
+        },
+        "crm:segment": {
+          "enum": [
+            "Enterprise",
+            "Mid-market",
+            "Small-business"
+          ]
+        },
+        "crm:industry": {
+          "type": "string",
+          "minLength": 1
+        },
+        "crm:owner": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Person"
+          ]
+        },
+        "crm:region": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "name",
+        "crm:accountType"
+      ],
+      "additionalProperties": false
+    },
+    "Person": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": [
+            "Person",
+            "crm:Contact"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "worksFor": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Account"
+          ]
+        },
+        "jobTitle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "knows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Link",
+            "x-targets": [
+              "Person"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "crm:contactType": {
+          "enum": [
+            "Employee",
+            "Customer",
+            "Partner",
+            "Prospect"
+          ]
+        },
+        "crm:connection_degree": {
+          "enum": [
+            "1st",
+            "2nd",
+            "3rd+"
+          ]
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "name",
+        "worksFor",
+        "crm:contactType"
+      ],
+      "additionalProperties": false
+    },
+    "BuyingRole": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": [
+            "Role",
+            "crm:BuyingRole"
+          ]
+        },
+        "crm:person": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Person"
+          ]
+        },
+        "crm:opportunity": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Opportunity"
+          ]
+        },
+        "roleName": {
+          "enum": [
+            "Champion",
+            "Economic-buyer",
+            "Technical-evaluator",
+            "Procurement",
+            "Legal",
+            "Security",
+            "User"
+          ]
+        },
+        "crm:position": {
+          "enum": [
+            "Supportive",
+            "Neutral",
+            "Opposed",
+            "Unknown"
+          ]
+        },
+        "startDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "endDate": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "crm:person",
+        "crm:opportunity",
+        "roleName",
+        "startDate"
+      ],
+      "additionalProperties": false
+    },
+    "ContactPolicy": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:ContactPolicy"
+        },
+        "crm:contact": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Person"
+          ]
+        },
+        "crm:channel": {
+          "enum": [
+            "Email",
+            "Phone",
+            "LinkedIn",
+            "SMS"
+          ]
+        },
+        "crm:purpose": {
+          "enum": [
+            "Sales",
+            "Marketing",
+            "Service"
+          ]
+        },
+        "crm:status": {
+          "enum": [
+            "Allowed",
+            "Blocked",
+            "Unknown"
+          ]
+        },
+        "crm:source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "crm:observedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "crm:expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "crm:contact",
+        "crm:channel",
+        "crm:purpose",
+        "crm:status",
+        "crm:source",
+        "crm:observedAt"
+      ],
+      "additionalProperties": false
+    },
+    "SourceRecord": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:SourceRecord"
+        },
+        "about": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Account",
+            "Person"
+          ]
+        },
+        "crm:sourceSystem": {
+          "type": "string",
+          "minLength": 1
+        },
+        "crm:externalId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "crm:observedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "crm:fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "about",
+        "crm:sourceSystem",
+        "crm:externalId",
+        "crm:observedAt",
+        "crm:fields"
+      ],
+      "additionalProperties": false
+    },
+    "Campaign": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:Campaign"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "crm:owner": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Person"
+          ]
+        },
+        "crm:channel": {
+          "enum": [
+            "Webinar",
+            "Partner",
+            "Email",
+            "Event",
+            "LinkedIn"
+          ]
+        },
+        "startDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "endDate": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "name",
+        "crm:owner",
+        "crm:channel",
+        "startDate"
+      ],
+      "additionalProperties": false
+    },
+    "CampaignMember": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:CampaignMember"
+        },
+        "crm:campaign": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Campaign"
+          ]
+        },
+        "crm:contact": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Person"
+          ]
+        },
+        "crm:status": {
+          "enum": [
+            "Targeted",
+            "Registered",
+            "Attended",
+            "Responded"
+          ]
+        },
+        "crm:observedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "crm:campaign",
+        "crm:contact",
+        "crm:status",
+        "crm:observedAt"
+      ],
+      "additionalProperties": false
+    },
+    "IntentSignal": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:IntentSignal"
+        },
+        "crm:account": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Account"
+          ]
+        },
+        "crm:person": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Person"
+          ]
+        },
+        "crm:campaign": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Campaign"
+          ]
+        },
+        "crm:signalType": {
+          "enum": [
+            "Pricing-visit",
+            "Demo-request",
+            "Product-trial",
+            "Webinar"
+          ]
+        },
+        "crm:source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "crm:observedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "crm:account",
+        "crm:signalType",
+        "crm:source",
+        "crm:observedAt"
+      ],
+      "additionalProperties": false
+    },
+    "Outreach": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:Outreach"
+        },
+        "crm:contact": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Person"
+          ]
+        },
+        "crm:service": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Product"
+          ]
+        },
+        "crm:owner": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Person"
+          ]
+        },
+        "crm:stage": {
+          "enum": [
+            "New",
+            "Contacted",
+            "Replied",
+            "Discovery",
+            "Proposal",
+            "Won",
+            "Lost",
+            "Nurture",
+            "DoNotContact"
+          ]
+        },
+        "crm:next": {
+          "type": "string",
+          "minLength": 1
+        },
+        "crm:due": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "crm:contact",
+        "crm:service",
+        "crm:owner",
+        "crm:stage"
+      ],
+      "additionalProperties": false
+    },
+    "ReferralPartner": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:ReferralPartner"
+        },
+        "crm:contact": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Person"
+          ]
+        },
+        "crm:service": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Product"
+          ]
+        },
+        "crm:owner": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Person"
+          ]
+        },
+        "crm:partnerType": {
+          "enum": [
+            "Reseller",
+            "Consultancy",
+            "Integrator",
+            "Advisor"
+          ]
+        },
+        "crm:stage": {
+          "enum": [
+            "Identified",
+            "Connected",
+            "Active",
+            "Paused",
+            "Closed",
+            "DoNotContact"
+          ]
+        },
+        "crm:next": {
+          "type": "string",
+          "minLength": 1
+        },
+        "crm:due": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "crm:contact",
+        "crm:service",
+        "crm:owner",
+        "crm:partnerType",
+        "crm:stage"
+      ],
+      "additionalProperties": false
+    },
+    "Referral": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:Referral"
+        },
+        "crm:partner": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "ReferralPartner"
+          ]
+        },
+        "crm:account": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Account"
+          ]
+        },
+        "crm:opportunity": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Opportunity"
+          ]
+        },
+        "crm:introducedOn": {
+          "type": "string",
+          "format": "date"
+        },
+        "crm:status": {
+          "enum": [
+            "Offered",
+            "Accepted",
+            "Declined"
+          ]
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "crm:partner",
+        "crm:account",
+        "crm:introducedOn",
+        "crm:status"
+      ],
+      "additionalProperties": false
+    },
+    "Opportunity": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:Opportunity"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "crm:account": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Account"
+          ]
+        },
+        "crm:owner": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Person"
+          ]
+        },
+        "crm:kind": {
+          "enum": [
+            "New",
+            "Expansion",
+            "Renewal"
+          ]
+        },
+        "crm:stage": {
+          "enum": [
+            "Discovery",
+            "Evaluation",
+            "Security",
+            "Proposal",
+            "Contracting",
+            "Won",
+            "Lost"
+          ]
+        },
+        "crm:forecast": {
+          "enum": [
+            "Pipeline",
+            "Best-case",
+            "Commit",
+            "Closed",
+            "Omitted"
+          ]
+        },
+        "crm:targetClose": {
+          "type": "string",
+          "format": "date"
+        },
+        "crm:closedOn": {
+          "type": "string",
+          "format": "date"
+        },
+        "crm:arrUSD": {
+          "type": "number",
+          "minimum": 0,
+          "description": "US dollars"
+        },
+        "crm:subscription": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Subscription"
+          ]
+        },
+        "crm:outreach": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Outreach"
+          ]
+        },
+        "crm:campaign": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Campaign"
+          ]
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "name",
+        "crm:account",
+        "crm:owner",
+        "crm:kind",
+        "crm:stage",
+        "crm:forecast",
+        "crm:targetClose",
+        "crm:arrUSD"
+      ],
+      "additionalProperties": false
+    },
+    "StageUpdate": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": [
+            "Action",
+            "crm:StageUpdate"
+          ]
+        },
+        "object": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Opportunity",
+            "Outreach"
+          ]
+        },
+        "agent": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Person"
+          ]
+        },
+        "crm:stage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "endTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "object",
+        "agent",
+        "crm:stage",
+        "endTime"
+      ],
+      "additionalProperties": false
+    },
+    "ReferralUpdate": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": [
+            "Action",
+            "crm:ReferralUpdate"
+          ]
+        },
+        "object": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "ReferralPartner"
+          ]
+        },
+        "agent": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Person"
+          ]
+        },
+        "crm:stage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "endTime": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "object",
+        "agent",
+        "crm:stage",
+        "endTime"
+      ],
+      "additionalProperties": false
+    },
+    "Activity": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:Activity"
+        },
+        "crm:account": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Account"
+          ]
+        },
+        "crm:owner": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Person"
+          ]
+        },
+        "crm:participants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Link",
+            "x-targets": [
+              "Person"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "crm:opportunity": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Opportunity"
+          ]
+        },
+        "crm:channel": {
+          "enum": [
+            "Meeting",
+            "Call",
+            "Email",
+            "LinkedIn"
+          ]
+        },
+        "crm:status": {
+          "enum": [
+            "Planned",
+            "Completed",
+            "Canceled"
+          ]
+        },
+        "crm:occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "crm:account",
+        "crm:owner",
+        "crm:participants",
+        "crm:channel",
+        "crm:status",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "Task": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": [
+            "Action",
+            "crm:Task"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "agent": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Person"
+          ]
+        },
+        "object": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Account",
+            "Opportunity",
+            "Ticket",
+            "Subscription"
+          ]
+        },
+        "crm:due": {
+          "type": "string",
+          "format": "date"
+        },
+        "crm:status": {
+          "enum": [
+            "Open",
+            "Done",
+            "Canceled"
+          ]
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "name",
+        "agent",
+        "object",
+        "crm:due",
+        "crm:status"
+      ],
+      "additionalProperties": false
+    },
+    "Approval": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:Approval"
+        },
+        "crm:opportunity": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Opportunity"
+          ]
+        },
+        "crm:approver": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Person"
+          ]
+        },
+        "crm:review": {
+          "enum": [
+            "Security",
+            "Legal",
+            "Procurement",
+            "Discount"
+          ]
+        },
+        "crm:status": {
+          "enum": [
+            "Pending",
+            "Approved",
+            "Declined"
+          ]
+        },
+        "crm:decidedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "crm:opportunity",
+        "crm:approver",
+        "crm:review",
+        "crm:status"
+      ],
+      "additionalProperties": false
+    },
+    "Product": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": [
+            "Service",
+            "crm:Product"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Account"
+          ]
+        },
+        "crm:sku": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "name",
+        "provider",
+        "crm:sku"
+      ],
+      "additionalProperties": false
+    },
+    "PricePlan": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": [
+            "Offer",
+            "crm:PricePlan"
+          ]
+        },
+        "itemOffered": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Product"
+          ]
+        },
+        "crm:unit": {
+          "enum": [
+            "Seat",
+            "Workspace",
+            "Usage-unit"
+          ]
+        },
+        "crm:period": {
+          "enum": [
+            "Month",
+            "Year"
+          ]
+        },
+        "price": {
+          "type": "number",
+          "minimum": 0,
+          "description": "US dollars"
+        },
+        "priceCurrency": {
+          "const": "USD"
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "itemOffered",
+        "crm:unit",
+        "crm:period",
+        "price",
+        "priceCurrency"
+      ],
+      "additionalProperties": false
+    },
+    "Quote": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:Quote"
+        },
+        "crm:opportunity": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Opportunity"
+          ]
+        },
+        "crm:revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "crm:status": {
+          "enum": [
+            "Draft",
+            "Sent",
+            "Accepted",
+            "Superseded",
+            "Expired"
+          ]
+        },
+        "crm:validUntil": {
+          "type": "string",
+          "format": "date"
+        },
+        "crm:arrUSD": {
+          "type": "number",
+          "minimum": 0,
+          "description": "US dollars"
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "crm:opportunity",
+        "crm:revision",
+        "crm:status",
+        "crm:validUntil",
+        "crm:arrUSD"
+      ],
+      "additionalProperties": false
+    },
+    "QuoteLine": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:QuoteLine"
+        },
+        "crm:quote": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Quote"
+          ]
+        },
+        "crm:plan": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "PricePlan"
+          ]
+        },
+        "crm:quantity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "crm:unitPriceUSD": {
+          "type": "number",
+          "minimum": 0,
+          "description": "US dollars"
+        },
+        "crm:discountPct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "crm:quote",
+        "crm:plan",
+        "crm:quantity",
+        "crm:unitPriceUSD",
+        "crm:discountPct"
+      ],
+      "additionalProperties": false
+    },
+    "Contract": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": [
+            "DigitalDocument",
+            "crm:Contract"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "crm:customer": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Account"
+          ]
+        },
+        "crm:supplier": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Account"
+          ]
+        },
+        "crm:quote": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Quote"
+          ]
+        },
+        "crm:status": {
+          "enum": [
+            "Draft",
+            "Signed",
+            "Terminated",
+            "Expired"
+          ]
+        },
+        "crm:signedOn": {
+          "type": "string",
+          "format": "date"
+        },
+        "crm:start": {
+          "type": "string",
+          "format": "date"
+        },
+        "crm:end": {
+          "type": "string",
+          "format": "date"
+        },
+        "crm:noticeDays": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "crm:autoRenew": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "name",
+        "crm:customer",
+        "crm:supplier",
+        "crm:quote",
+        "crm:status",
+        "crm:start",
+        "crm:end",
+        "crm:noticeDays",
+        "crm:autoRenew"
+      ],
+      "additionalProperties": false
+    },
+    "Subscription": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:Subscription"
+        },
+        "crm:account": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Account"
+          ]
+        },
+        "crm:contract": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Contract"
+          ]
+        },
+        "crm:status": {
+          "enum": [
+            "Trial",
+            "Active",
+            "Suspended",
+            "Canceled",
+            "Expired"
+          ]
+        },
+        "crm:start": {
+          "type": "string",
+          "format": "date"
+        },
+        "crm:end": {
+          "type": "string",
+          "format": "date"
+        },
+        "crm:billingCadence": {
+          "enum": [
+            "Monthly",
+            "Quarterly",
+            "Annual"
+          ]
+        },
+        "crm:arrUSD": {
+          "type": "number",
+          "minimum": 0,
+          "description": "US dollars"
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "crm:account",
+        "crm:contract",
+        "crm:status",
+        "crm:start",
+        "crm:end",
+        "crm:billingCadence",
+        "crm:arrUSD"
+      ],
+      "additionalProperties": false
+    },
+    "SubscriptionItem": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:SubscriptionItem"
+        },
+        "crm:subscription": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Subscription"
+          ]
+        },
+        "crm:quoteLine": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "QuoteLine"
+          ]
+        },
+        "crm:plan": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "PricePlan"
+          ]
+        },
+        "crm:quantity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "crm:unitPriceUSD": {
+          "type": "number",
+          "minimum": 0,
+          "description": "US dollars"
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "crm:subscription",
+        "crm:quoteLine",
+        "crm:plan",
+        "crm:quantity",
+        "crm:unitPriceUSD"
+      ],
+      "additionalProperties": false
+    },
+    "Entitlement": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:Entitlement"
+        },
+        "crm:subscriptionItem": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "SubscriptionItem"
+          ]
+        },
+        "crm:workspace": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Workspace"
+          ]
+        },
+        "crm:feature": {
+          "type": "string",
+          "minLength": 1
+        },
+        "crm:limit": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "crm:subscriptionItem",
+        "crm:workspace",
+        "crm:feature",
+        "crm:limit"
+      ],
+      "additionalProperties": false
+    },
+    "Invoice": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "Invoice"
+        },
+        "customer": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Account"
+          ]
+        },
+        "provider": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Account"
+          ]
+        },
+        "crm:subscription": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Subscription"
+          ]
+        },
+        "crm:invoiceNumber": {
+          "type": "string",
+          "minLength": 1
+        },
+        "crm:periodStart": {
+          "type": "string",
+          "format": "date"
+        },
+        "crm:periodEnd": {
+          "type": "string",
+          "format": "date"
+        },
+        "crm:issuedOn": {
+          "type": "string",
+          "format": "date"
+        },
+        "crm:due": {
+          "type": "string",
+          "format": "date"
+        },
+        "crm:amountUSD": {
+          "type": "number",
+          "minimum": 0,
+          "description": "US dollars"
+        },
+        "crm:status": {
+          "enum": [
+            "Open",
+            "Paid",
+            "Past-due",
+            "Void"
+          ]
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "customer",
+        "provider",
+        "crm:subscription",
+        "crm:invoiceNumber",
+        "crm:periodStart",
+        "crm:periodEnd",
+        "crm:issuedOn",
+        "crm:due",
+        "crm:amountUSD",
+        "crm:status"
+      ],
+      "additionalProperties": false
+    },
+    "Payment": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:Payment"
+        },
+        "crm:invoice": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Invoice"
+          ]
+        },
+        "crm:amountUSD": {
+          "type": "number",
+          "minimum": 0,
+          "description": "US dollars"
+        },
+        "crm:status": {
+          "enum": [
+            "Pending",
+            "Settled",
+            "Failed",
+            "Refunded"
+          ]
+        },
+        "crm:paidAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "crm:invoice",
+        "crm:amountUSD",
+        "crm:status"
+      ],
+      "additionalProperties": false
+    },
+    "Workspace": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:Workspace"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "crm:account": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Account"
+          ]
+        },
+        "crm:subscription": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Subscription"
+          ]
+        },
+        "crm:region": {
+          "type": "string",
+          "minLength": 1
+        },
+        "crm:goLive": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "name",
+        "crm:account",
+        "crm:subscription",
+        "crm:region"
+      ],
+      "additionalProperties": false
+    },
+    "Milestone": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:Milestone"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "crm:workspace": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Workspace"
+          ]
+        },
+        "crm:owner": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Person"
+          ]
+        },
+        "crm:target": {
+          "type": "string",
+          "format": "date"
+        },
+        "crm:completedOn": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "name",
+        "crm:workspace",
+        "crm:owner",
+        "crm:target"
+      ],
+      "additionalProperties": false
+    },
+    "UsageSnapshot": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:UsageSnapshot"
+        },
+        "crm:workspace": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Workspace"
+          ]
+        },
+        "crm:windowStart": {
+          "type": "string",
+          "format": "date"
+        },
+        "crm:windowEnd": {
+          "type": "string",
+          "format": "date"
+        },
+        "crm:activeUsers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "crm:assignedSeats": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "crm:events": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "crm:workspace",
+        "crm:windowStart",
+        "crm:windowEnd",
+        "crm:activeUsers",
+        "crm:assignedSeats",
+        "crm:events"
+      ],
+      "additionalProperties": false
+    },
+    "Ticket": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:SupportTicket"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "crm:workspace": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Workspace"
+          ]
+        },
+        "crm:reportedBy": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Person"
+          ]
+        },
+        "crm:owner": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Person"
+          ]
+        },
+        "crm:severity": {
+          "enum": [
+            "P1",
+            "P2",
+            "P3",
+            "P4"
+          ]
+        },
+        "crm:status": {
+          "enum": [
+            "Open",
+            "In-progress",
+            "Resolved"
+          ]
+        },
+        "crm:openedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "crm:resolvedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "name",
+        "crm:workspace",
+        "crm:reportedBy",
+        "crm:owner",
+        "crm:severity",
+        "crm:status",
+        "crm:openedAt"
+      ],
+      "additionalProperties": false
+    },
+    "HealthSnapshot": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:HealthSnapshot"
+        },
+        "crm:account": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Account"
+          ]
+        },
+        "crm:subscription": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Subscription"
+          ]
+        },
+        "crm:owner": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Person"
+          ]
+        },
+        "crm:asOf": {
+          "type": "string",
+          "format": "date"
+        },
+        "crm:health": {
+          "enum": [
+            "Green",
+            "Amber",
+            "Red",
+            "Unknown"
+          ]
+        },
+        "crm:usage": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "UsageSnapshot"
+          ]
+        },
+        "crm:tickets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Link",
+            "x-targets": [
+              "Ticket"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "crm:reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "crm:account",
+        "crm:subscription",
+        "crm:owner",
+        "crm:asOf",
+        "crm:health",
+        "crm:usage",
+        "crm:reason"
+      ],
+      "additionalProperties": false
+    },
+    "Renewal": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:Renewal"
+        },
+        "crm:subscription": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Subscription"
+          ]
+        },
+        "crm:opportunity": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Opportunity"
+          ]
+        },
+        "crm:baselineArrUSD": {
+          "type": "number",
+          "minimum": 0,
+          "description": "US dollars"
+        },
+        "crm:noticeDeadline": {
+          "type": "string",
+          "format": "date"
+        },
+        "crm:health": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "HealthSnapshot"
+          ]
+        },
+        "crm:status": {
+          "enum": [
+            "Upcoming",
+            "Negotiating",
+            "Renewed",
+            "Churned"
+          ]
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "crm:subscription",
+        "crm:opportunity",
+        "crm:baselineArrUSD",
+        "crm:noticeDeadline",
+        "crm:health",
+        "crm:status"
+      ],
+      "additionalProperties": false
+    },
+    "RevenueChange": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "pattern": "^rec:[a-z][a-z0-9-]*$"
+        },
+        "@type": {
+          "const": "crm:RevenueChange"
+        },
+        "crm:subscription": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Subscription"
+          ]
+        },
+        "crm:opportunity": {
+          "$ref": "#/$defs/Link",
+          "x-targets": [
+            "Opportunity"
+          ]
+        },
+        "crm:kind": {
+          "enum": [
+            "New",
+            "Expansion",
+            "Contraction",
+            "Churn",
+            "Reactivation"
+          ]
+        },
+        "crm:effectiveOn": {
+          "type": "string",
+          "format": "date"
+        },
+        "crm:beforeArrUSD": {
+          "type": "number",
+          "minimum": 0,
+          "description": "US dollars"
+        },
+        "crm:afterArrUSD": {
+          "type": "number",
+          "minimum": 0,
+          "description": "US dollars"
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "crm:subscription",
+        "crm:kind",
+        "crm:effectiveOn",
+        "crm:beforeArrUSD",
+        "crm:afterArrUSD"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
